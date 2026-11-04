@@ -5,6 +5,8 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<%- partial('_partial/siblings') %>
+
 <header class="site-header">
 <div class="site-nav-toggle" id="site-nav-toggle">
     <button type="button" aria-controls="nav-content" aria-expanded="false" aria-label="Open site navigation">
@@ -14,15 +16,9 @@
     </button>
 </div>
 
-<%# The site headline: the page's h1 on the home page, where nothing else is. %>
-<% var headlineTag = is_home() ? 'h1' : 'div'; %>
-<div class="index-about">
-    <<%= headlineTag %> class="site-headline"><%= config.title %></<%= headlineTag %>>
-</div>
-
-<div class="index-about-mobile">
-    <div class="site-headline" aria-hidden="true"><%= config.title %></div>
-</div>
+<%# No site headline above the page: the family bar names the site, the home
+    page carries the h1 (index.ejs), and posts lead with
+    their own title. %>
 </header>
 
 <div class="index-container">
@@ -54,6 +50,10 @@
     window.isPost = <%- is_post() %>
 </script>
 <%- js('js/index.js') %>
+
+<%# Hover previews for links in posts and the post list, shared by every
+    farhansadeek.com site (cards come from www.farhansadeek.com/api/preview). %>
+<script src="https://www.farhansadeek.com/link-preview.js" data-scope=".post-content, .post-preview-container, .home-hero, .about-content, .archives-container" data-skip=".tag-pill" defer></script>
 
 <% if (is_post()) { %>
 <script defer src="<%= url_for('js/toc.js') %>"></script>

@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Quicksand:wght@500;700&display=block">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #ffffff; overflow: hidden; }
+    body { background: #0a0a0a; overflow: hidden; }
     #root { display: inline-block; }
     #root svg { display: block; }
     /* Diagrams show code and addresses, so render every character as typed. */
@@ -48,7 +48,7 @@
         const appState = data.appState || {};
         const files = data.files || {};
 
-        appState.viewBackgroundColor = appState.viewBackgroundColor || "#ffffff";
+        appState.viewBackgroundColor = appState.viewBackgroundColor || "#0a0a0a";
         appState.exportWithDarkMode = false;
 
         const svg = await exportToSvg({

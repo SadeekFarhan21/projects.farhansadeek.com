@@ -1,0 +1,559 @@
+/* Paper page theme: the research.farhansadeek.com project-page look
+   (zipnerf/, mipnerf/), laid over Distill. Near-black ground, Quicksand,
+   a centred 750px column, light section headings, justified body text.
+   Distill still renders the math, citations, footnotes and bibliography. */
+
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('fonts/Quicksand-Variable.woff2') format('woff2');
+}
+
+:root {
+  --font-sans: 'Quicksand', system-ui, -apple-system, sans-serif;
+  --bg: #0a0a0a;
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --underline: #404040;
+  --surface: #141414;
+  --border: #262626;
+  --column: 750px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg) !important;
+}
+
+html {
+  font: 550 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgb(255 255 255 / 0.1);
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+
+a:hover {
+  text-decoration-color: var(--text);
+}
+
+:focus-visible {
+  outline: 1px solid var(--muted);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+strong,
+b {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* ---------- The bar linking every farhansadeek.com site ---------- */
+.family {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: calc(var(--column) + 56px);
+  margin: 0 auto;
+  padding: 18px 28px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.family p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.family a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.family a:hover,
+.family a[aria-current='page'],
+.family .family-here {
+  color: var(--text);
+}
+
+.family-crumb span[aria-hidden] {
+  margin: 0 4px;
+  color: var(--underline);
+}
+
+.family-sites {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Header: title, venue, authors, links (as on zipnerf/) ---------- */
+d-title,
+d-byline {
+  display: none !important;
+}
+
+.paper-head {
+  max-width: calc(var(--column) + 56px);
+  margin: 0 auto;
+  padding: 20px 28px 0;
+  text-align: center;
+}
+
+.paper-head h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.paper-head h1 b {
+  font-weight: 700;
+}
+
+.paper-head .venue {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.paper-head .authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.paper-head .affiliation {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.paper-head .links {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-head .links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 64px;
+  font-size: 17px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* Underline the label only, not the icon above it */
+.paper-head .links span {
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+
+.paper-head .links a:hover span {
+  text-decoration-color: var(--text);
+}
+
+.paper-head .links i {
+  color: var(--text);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.paper-head .summary {
+  max-width: var(--column);
+  margin: 32px auto 0;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---------- Distill grid: one centred 750px column ---------- */
+d-article,
+d-appendix {
+  grid-template-columns:
+    [screen-start] minmax(28px, 1fr)
+    [page-start kicker-start middle-start text-start kicker-end] minmax(0, var(--column))
+    [text-end gutter-start middle-end page-end gutter-end] minmax(28px, 1fr)
+    [screen-end] !important;
+  grid-column-gap: 0 !important;
+}
+
+d-article > *,
+d-appendix > *,
+d-appendix h3,
+d-appendix > distill-appendix,
+d-appendix > d-bibliography {
+  grid-column: text !important;
+}
+
+d-article {
+  /* Distill's overflow-x: hidden makes the article a scroll container,
+     which stops the sticky contents list; clip trims overflow without that */
+  overflow-x: clip !important;
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: 0 !important;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+d-article p,
+d-article li {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+d-article p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+d-article h2,
+d-appendix h2 {
+  margin: 40px 0 12px;
+  padding: 0;
+  border: 0 !important;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+d-article h3 {
+  margin: 28px 0 8px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.3;
+}
+
+/* Distill's own styles load after this file, so these need the extra
+   "body" to win */
+body d-article a,
+body d-appendix a {
+  color: var(--text);
+  border-bottom: 0 !important;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+}
+
+d-article a:hover,
+d-appendix a:hover {
+  text-decoration-color: var(--text);
+}
+
+d-article strong,
+d-article b {
+  color: var(--text);
+}
+
+/* Figures are drawn on white (several are transparent PNGs): a white card
+   keeps the lines visible, slightly dimmed so it doesn't glare */
+d-article figure {
+  margin: 24px 0;
+}
+
+d-article figure img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  filter: brightness(0.94);
+}
+
+d-article figure figcaption,
+d-article figcaption {
+  margin-top: 10px;
+  color: var(--muted) !important;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+d-article figcaption strong {
+  color: var(--text);
+}
+
+/* Tables */
+d-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+d-article figure > table,
+d-appendix figure > table {
+  margin-top: 0;
+}
+
+/* Wide tables scroll sideways on phones (some sit bare in the article) */
+d-article figure:has(> table),
+d-appendix figure:has(> table) {
+  overflow-x: auto;
+}
+
+@media (max-width: 760px) {
+  d-article > table,
+  d-appendix > table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Table captions carry an inline dark grey */
+d-article caption,
+d-appendix caption {
+  color: var(--muted) !important;
+  font-size: 13.5px !important;
+  line-height: 1.5;
+  text-align: left;
+}
+
+d-article table th,
+d-article table td {
+  border-top: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+d-article table thead th {
+  border-top: 1px solid var(--underline) !important;
+  border-bottom: 1px solid var(--underline) !important;
+  color: var(--text);
+  font-weight: 650;
+}
+
+d-article table tbody tr:last-child td {
+  border-bottom: 1px solid var(--underline) !important;
+}
+
+/* Theorem, definition and proof blocks */
+d-article .theorem,
+d-article .definition,
+d-article .proposition,
+d-article .corollary,
+d-article .lemma,
+d-appendix .proof {
+  border-left: 2px solid var(--underline) !important;
+}
+
+d-appendix .proof {
+  padding-left: 14px;
+}
+
+d-article .theorem-name,
+d-appendix .theorem-name,
+d-appendix .proof-name {
+  color: var(--text);
+}
+
+/* Wide display equations scroll sideways on phones instead of being cut */
+d-article .mathjax-block,
+d-appendix .mathjax-block,
+d-article d-math[block],
+d-appendix d-math[block] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Distill margin notes: with one column they sit in the text as a note */
+body d-article aside {
+  margin: 16px 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--underline);
+  color: var(--muted) !important;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+body d-article aside em {
+  color: var(--text);
+}
+
+d-article code,
+d-appendix code {
+  background: var(--surface) !important;
+  color: var(--text);
+}
+
+d-article hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Appendix and bibliography */
+d-appendix {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border) !important;
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+d-appendix h3 {
+  margin: 32px 0 8px !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans);
+  font-size: 19px !important;
+  font-weight: 400 !important;
+}
+
+d-appendix p,
+d-appendix li,
+d-appendix .proof {
+  color: var(--muted);
+}
+
+d-appendix p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+d-appendix .citation,
+d-appendix .references,
+d-appendix ol {
+  color: var(--muted);
+}
+
+/* Table of contents, in the left margin on wide screens */
+@media (min-width: 1180px) {
+  nav.toc {
+    grid-column: screen-start / text-start !important;
+    justify-self: end;
+    max-width: 260px;
+    margin-right: 40px;
+    border-right: 1px solid var(--border) !important;
+    font-size: 13px !important;
+  }
+
+  nav.toc h3 {
+    margin: 0 0 10px !important;
+    color: var(--muted) !important;
+    font-size: 14px !important;
+    font-weight: 550 !important;
+  }
+
+  nav.toc a {
+    text-decoration: none !important;
+  }
+
+  nav.toc li.toc-h2 > a {
+    color: var(--text) !important;
+    font-weight: 600 !important;
+  }
+
+  nav.toc li.toc-h3 > a {
+    color: var(--muted) !important;
+    font-weight: 500 !important;
+  }
+
+  nav.toc a:hover {
+    color: var(--text) !important;
+    text-decoration: underline !important;
+  }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  .family {
+    padding: 16px 20px;
+  }
+
+  .family-sites {
+    display: none;
+  }
+
+  .paper-head {
+    padding: 12px 20px 0;
+  }
+
+  .paper-head h1 {
+    font-size: 25px;
+  }
+
+  .paper-head .venue {
+    font-size: 17px;
+  }
+
+  .paper-head .authors {
+    gap: 2px 18px;
+  }
+
+  .paper-head .links {
+    gap: 36px;
+  }
+
+  .paper-head .summary,
+  d-article p,
+  d-appendix p {
+    text-align: left;
+    hyphens: manual;
+  }
+
+  d-article,
+  d-appendix {
+    grid-template-columns:
+      [screen-start] 20px
+      [page-start kicker-start middle-start text-start kicker-end] minmax(0, 1fr)
+      [text-end gutter-start middle-end page-end gutter-end] 20px
+      [screen-end] !important;
+  }
+
+  d-article h2 {
+    font-size: 23px;
+  }
+}

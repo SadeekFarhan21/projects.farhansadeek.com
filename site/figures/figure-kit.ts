@@ -20,16 +20,16 @@ export type Theme = {
 };
 
 export const theme = (): Theme => ({
-  fg: token("--foreground", "#282728"),
-  muted: token("--muted-foreground", "#6b7280"),
-  border: token("--border", "#ece9e9"),
-  accent: token("--accent", "#006cac"),
-  surface: token("--background", "#fdfdfd"),
+  fg: token("--foreground", "#f5f5f5"),
+  muted: token("--muted-foreground", "#a3a3a3"),
+  border: token("--border", "#262626"),
+  accent: SERIES[0],
+  surface: token("--background", "#0a0a0a"),
 });
 
 /**
- * Categorical slots, assigned in fixed order and never cycled. Validated on the
- * site's light surface (#fdfdfd) against the lightness band, chroma floor,
+ * Categorical slots, assigned in fixed order and never cycled. Set for the
+ * site's dark surface (#0a0a0a), the blog's palette (formerly validated on #fdfdfd) against the lightness band, chroma floor,
  * colorblind separation, normal-vision floor and 3:1 contrast. Slot 1 is the
  * site accent. A fourth series folds into "Other" or becomes small multiples
  * rather than getting a generated hue.
@@ -37,8 +37,8 @@ export const theme = (): Theme => ({
  * DEEMPHASIS is not a slot: it is the gray that context marks wear in an
  * emphasis chart, where one entity is the subject and the rest are backdrop.
  */
-export const SERIES = ["#006cac", "#c0572a", "#7d5ba6"] as const;
-export const DEEMPHASIS = "#9aa1ab";
+export const SERIES = ["#4a90e2", "#eb6834", "#3aa676"] as const;
+export const DEEMPHASIS = "#61666e";
 
 /**
  * Color of the i-th series. A fourth series is the "Other" slot: it takes the
