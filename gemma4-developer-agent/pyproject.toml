@@ -1,0 +1,13 @@
+[project]
+name = "gemma4-developer-agent"
+version = "0.1.0"
+description = "Post-train Gemma 4 into an offline Python bug-fixing agent (Kaggle Gemma 4 Developer Agent competition)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.2.0",
+    "huggingface-hub>=2.4.0",
+    "kaggle>=2.2.5",
+    "modal>=1.6.3",
+    "python-dotenv>=1.2.4",
+]
