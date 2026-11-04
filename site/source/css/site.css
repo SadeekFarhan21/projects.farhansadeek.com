@@ -1031,11 +1031,11 @@ html body {
   border-radius: 4px;
 }
 
-/* A column a little narrower than the theme's 900px: about 75 characters of
+/* A column a little narrower than the theme's 900px: about 85 characters of
    post text, the width the homepage reads at. */
 @media screen and (min-width: 681px) {
   .index-container .index-middle {
-    max-width: 760px;
+    max-width: 840px;
   }
 }
 /* The theme left room for a headline above the page; the family bar does
@@ -1498,22 +1498,22 @@ html .notfound .notfound-desc {
 
 /* The homepage is 1440px wide only because its ASCII picture sits beside the
    text. This site has no picture, so on desktop the frame is sized to what
-   the page holds and centred: the 72px menu column, a 24px gap and the 760px
-   text column (856px), plus the 24px gap and 220px contents list on posts
-   (1100px), or the text column alone where there is no menu (404). 40px at
-   each side keeps a post's full 760px column at the 1181px breakpoint. The
+   the page holds and centred: the 72px menu column, a 24px gap and the 840px
+   text column (936px), plus the 24px gap and 220px contents list on posts
+   (1180px), or the text column alone where there is no menu (404). 40px at
+   each side keeps a post's full 840px column at the 1181px breakpoint. The
    bar takes the same width and padding, so its crumb and links line up with
    the menu column's left edge and the page's right edge. */
 @media screen and (min-width: 1181px) {
   body {
-    --frame: calc(72px + 24px + 760px);
+    --frame: calc(72px + 24px + 840px);
     --frame-gutter: 40px;
   }
   body:has(.index-container > .index-right) {
-    --frame: calc(72px + 24px + 760px + 24px + 220px);
+    --frame: calc(72px + 24px + 840px + 24px + 220px);
   }
   body:not(:has(.index-container > .index-left)) {
-    --frame: 760px;
+    --frame: 840px;
   }
   .siblings {
     max-width: calc(var(--frame) + 2 * var(--frame-gutter));
