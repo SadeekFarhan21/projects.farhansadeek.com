@@ -9,7 +9,7 @@
       "permanent": true
     },
     {
-      "source": "/about/:path*",
+      "source": "/about/(.*)",
       "destination": "https://www.farhansadeek.com/",
       "permanent": true
     },
