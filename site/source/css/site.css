@@ -1097,13 +1097,13 @@ html body {
 .home-hero {
   margin: 8px 0 36px;
 }
-.home-title {
+.home-lead {
+  max-width: 700px;
   margin: 0;
-  color: var(--text);
-  font-size: min(43.75px, 8.5vw);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 @media screen and (max-width: 680px) {
   .home-hero {
@@ -1575,4 +1575,14 @@ html .post-content h3,
 html .post-content h4,
 html .post-container h1 {
   font-weight: 600;
+}
+
+/* Named for screen readers, hidden on screen */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

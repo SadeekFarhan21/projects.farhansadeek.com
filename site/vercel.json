@@ -4,6 +4,16 @@
   "installCommand": "pnpm install",
   "redirects": [
     {
+      "source": "/about",
+      "destination": "https://www.farhansadeek.com/",
+      "permanent": true
+    },
+    {
+      "source": "/about/:path*",
+      "destination": "https://www.farhansadeek.com/",
+      "permanent": true
+    },
+    {
       "source": "/projects",
       "destination": "/",
       "permanent": true
