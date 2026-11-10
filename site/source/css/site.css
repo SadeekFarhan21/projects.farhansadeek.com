@@ -1586,3 +1586,131 @@ html .post-container h1 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ------------------------------------------------- pages column */
+/* This site's own pages, always open on desktop and styled like writing's
+   sidebar: a quiet lowercase label over plain links, the current page in
+   white. The other sites live in the family bar. */
+@media screen and (min-width: 681px) {
+  html .index-container .index-left,
+  html .index-container .index-left.is-expanded {
+    flex: 0 0 120px;
+    width: 120px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+  }
+  html .nav,
+  html .nav.is-expanded {
+    position: sticky;
+    top: 24px;
+    width: auto;
+    margin: 0;
+    padding: 6px 0 0;
+    align-items: flex-start;
+    text-align: left;
+    background: none;
+  }
+  html .nav .contents {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  html .nav .pages-label {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.6;
+    color: var(--muted);
+    opacity: 0.75;
+  }
+  html .nav .contents ul,
+  html .nav.is-expanded .contents ul {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  html .nav .contents ul li,
+  html .nav.is-expanded .contents ul li {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  html .nav .contents ul li + li {
+    margin-top: 4px;
+  }
+  html .nav .contents ul li a,
+  html .nav .contents ul li button,
+  html .nav.is-expanded .contents ul li a,
+  html .nav.is-expanded .contents ul li button {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 550;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  html .nav .contents ul li :is(a, button) span {
+    display: inline;
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  html .nav .contents ul li.active a,
+  html .nav .contents ul li :is(a, button):hover,
+  html .nav .contents ul li :is(a, button):focus-visible {
+    background: none;
+    color: var(--text);
+  }
+}
+@media screen and (min-width: 1181px) {
+  body {
+    --frame: calc(120px + 24px + 840px);
+  }
+  body:has(.index-container > .index-right) {
+    --frame: calc(120px + 24px + 840px + 24px + 220px);
+  }
+}
+/* Phones: the same pages as words in the fixed top bar (the icons are gone);
+   the label is for the desktop column only. */
+@media screen and (max-width: 680px) {
+  html .nav .pages-label {
+    display: none;
+  }
+  html .nav .contents ul li :is(a, button) > span {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+  }
+  html .nav .contents ul li a,
+  html .nav .contents ul li button {
+    min-width: 0;
+    padding: 0 8px !important;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 550;
+  }
+  html .nav .contents ul li.active a,
+  html .nav .contents ul li a[aria-current="page"] {
+    background: none;
+    color: var(--text);
+  }
+}
