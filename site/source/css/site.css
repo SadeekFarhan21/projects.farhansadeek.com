@@ -1722,3 +1722,37 @@ html .post-container h1 {
     scroll-behavior: smooth;
   }
 }
+
+/* ------------------------------------------------- one type scale */
+/* The sizes every farhansadeek.com subsite shares: list titles 16px/600,
+   dates 14px, post titles 30px, post headings 22px, captions 14px/550. */
+html .post-preview .post-info a h3,
+html .one-tag-list .post-preview a .post-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+html .post-container .post-title {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+html .post-content h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+html .post-content h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+html .post-container .post-meta,
+html .post-container .post-meta .post-date,
+html .post-container .post-meta .post-read {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+html .post-content figcaption,
+html .post-content .fig figcaption {
+  font-size: 14px;
+  font-weight: 550;
+}
