@@ -1780,3 +1780,14 @@ html .one-tag-list .listing-seperator .tag-text {
 html .tag-page-header {
   margin-bottom: 32px;
 }
+/* Phones with the bar's dials (site-wheel.js): the page dial replaces the
+   fixed row of page links */
+@media screen and (max-width: 680px) {
+  html.site-wheel-on .nav .contents,
+  html.site-wheel-on .site-nav-toggle {
+    display: none !important;
+  }
+  html.site-wheel-on body {
+    padding-top: 0;
+  }
+}
