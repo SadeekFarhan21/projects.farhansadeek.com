@@ -1756,3 +1756,27 @@ html .post-content .fig figcaption {
   font-size: 14px;
   font-weight: 550;
 }
+/* No thin text: the theme's 350 weight (dates, meta, captions, search,
+   figure tables) joins the 550 the rest of the site uses; tag names are
+   16px like other list text */
+html .post-preview .post-time,
+html .post-preview .post-info p a,
+html .post-container .post-meta a,
+html .search-field .search-result-container li,
+html .lb-overlay .lb-caption,
+html .archives-container li span,
+html .archive li span,
+html .archives-container .one-tag-list ul li > span,
+html .post-content .fig td,
+html .post-content .fig .fig-subtitle,
+html .post-content table,
+html .post-content table td {
+  font-weight: 550;
+}
+html .tag-text,
+html .one-tag-list .listing-seperator .tag-text {
+  font-size: 16px;
+}
+html .tag-page-header {
+  margin-bottom: 32px;
+}
