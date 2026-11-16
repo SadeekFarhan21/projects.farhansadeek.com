@@ -973,11 +973,7 @@ html .archives-container .one-tag-list ul li a span {
   font-size: 16px;
   font-weight: 550;
 }
-@media screen and (max-width: 680px) {
-  html .archives-container .one-tag-list ul li a span {
-    font-size: 15px;
-  }
-}
+
 /* post-list.js pages the archive by setting hidden on rows, but the theme's
    display: flex on those rows overrode the attribute and kept them on screen. */
 html .archives-container [hidden] {
@@ -1156,7 +1152,7 @@ html .nav .contents ul li.active a {
     padding: 14px 16px 6px;
   }
   .index-container {
-    padding-top: 4px;
+    padding-top: 24px;
   }
   /* The theme's column is a flex-start flex item, so on phones it shrank to
      its content (339 of 358px on the home list) and the right edge wandered
@@ -1837,4 +1833,27 @@ html .post-preview-container {
 html .post-preview {
   padding-top: 20px;
   padding-bottom: 20px;
+}
+
+/* Phones use the same sizes as computers: 16px titles, 14px dates, and post
+   titles a little smaller (26px) to fit the narrow column, as on writing */
+@media screen and (max-width: 680px) {
+  html .archives-container .one-tag-list ul li > span,
+  html .archive li span {
+    font-size: 14px;
+  }
+  html .post-container .post-title {
+    font-size: 26px;
+  }
+}
+/* Phones: the same 20px side margin on every family subsite */
+@media screen and (max-width: 639px) {
+  html .index-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  html .siblings {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
 }
