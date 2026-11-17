@@ -1857,3 +1857,48 @@ html .post-preview {
     padding-right: 20px !important;
   }
 }
+
+/* ------------------------------------------------- one text size */
+/* As on the notes site: one text size per device, 14px on phones and 16px
+   from 640px. The bar, the page column, the intro, list titles, tags,
+   dates and the pager all read at it; a section's name is a step above
+   (+2px, 600, white). Post titles and article text keep their own sizes. */
+:root {
+  --type-size: 14px;
+}
+@media screen and (min-width: 640px) {
+  :root {
+    --type-size: 16px;
+  }
+}
+html body,
+html .siblings,
+html .skip-link,
+html .nav .pages-label,
+html .nav .contents ul li a,
+html .nav .contents ul li button,
+html .home-lead,
+html .post-preview .post-info a h3,
+html .one-tag-list .post-preview a .post-title,
+html a.tag-pill,
+html .post-preview a.tag-pill,
+html .post-preview .post-time,
+html .post-list-pager button,
+html .post-list-status,
+html .archives-container .one-tag-list ul li a span,
+html .archives-container .one-tag-list ul li > span,
+html .archive li span,
+html .one-tag-list .listing-seperator .tag-text,
+html .tag-i,
+html .tag-page-header .tag-page-eyebrow,
+html .post-container .post-meta,
+html .post-container .post-meta .post-read,
+html .toc-article .toc-heading,
+html .footer-copyright {
+  font-size: var(--type-size);
+}
+html .home-label {
+  color: var(--text);
+  font-size: calc(var(--type-size) + 2px);
+  font-weight: 600;
+}
