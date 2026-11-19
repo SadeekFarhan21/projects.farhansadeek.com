@@ -1,0 +1,9 @@
+{
+  "name": "projects-farhansadeek-com",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "pnpm --dir site dev",
+    "build": "pnpm --dir site build"
+  }
+}

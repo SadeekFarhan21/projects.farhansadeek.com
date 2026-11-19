@@ -69,7 +69,7 @@ async function inductionHeatmap(node: Element) {
 
   const hi = max(d.scores, (s: Cell) => s.score) ?? 1;
   const color = scaleSequential<string>(
-    interpolateRgb("#eef3f7", t.accent)
+    interpolateRgb("#161b21", t.accent)
   ).domain([0, hi]);
   const isCanonical = new Set(d.canonical.map(c => `${c.layer}-${c.head}`));
   const aria =
@@ -268,7 +268,7 @@ async function inductionRanked(node: Element) {
       .attr("width", (s: Cell) => x(s.score))
       .attr("height", barH)
       .attr("rx", 4)
-      .attr("fill", (_d: Cell, i: number) => (i < 5 ? t.accent : "#c9d7e2"));
+      .attr("fill", (_d: Cell, i: number) => (i < 5 ? t.accent : "#33404d"));
     g.append("text")
       .attr("x", (s: Cell) => padL + x(s.score) + 8)
       .attr("y", textY)
@@ -298,7 +298,7 @@ async function inductionRanked(node: Element) {
 
   legend(node, [
     { label: "Canonical induction heads", swatch: t.accent },
-    { label: "Next highest", swatch: "#c9d7e2" },
+    { label: "Next highest", swatch: "#33404d" },
   ]);
   caption(
     node,
@@ -327,7 +327,7 @@ type Params = {
 async function gptParameters(node: Element) {
   const d = await json<Params>("data/gpt-parameters.json");
   const t = theme();
-  const VOCAB = "#8fb8d0";
+  const VOCAB = "#4f7c97";
   heading(node, {
     title: "Where the Parameters Sit",
     subtitle: `${fmt.format(d.total_params)} parameters by component, share of the model after each count`,
@@ -421,7 +421,7 @@ async function gptParameters(node: Element) {
 function grpoAdvantage(node: Element) {
   const t = theme();
   const G = 8;
-  const FAIL = "#b9c3cc";
+  const FAIL = "#4b5560";
   // The slider is this chart's keyboard control; it has no marks to step through.
   (node as HTMLElement).dataset.keys = "off";
   heading(node, {
@@ -541,7 +541,7 @@ function grpoAdvantage(node: Element) {
           Math.max(Math.abs(a) * SCALE, a === 0 ? 2 : 0)
         )
         .attr("fill", (a: number) =>
-          a === 0 ? "#c9d7e2" : a > 0 ? t.accent : "#e08a5a"
+          a === 0 ? "#33404d" : a > 0 ? t.accent : "#e08a5a"
         );
 
       const dead = std === 0;

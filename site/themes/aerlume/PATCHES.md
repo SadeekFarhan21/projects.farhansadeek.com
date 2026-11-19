@@ -21,3 +21,7 @@ UPSTREAM_COMMIT (the theme is not published on npm). MIT license kept in LICENSE
 - Quicksand loaded as a variable font (300..700); every font-weight shifted +50 (bold capped at 700).
 - css/code.css restyles code blocks (header bar with language and actions, one scroll area, no ligatures, GitHub-light syntax colors) and inline code.
 - Post meta: date, reading time and tag pills (post.ejs); home list tags as pills (index.ejs); no fullwidth colons or slash separators.
+- farhansadeek.com family theme (Nov 2026): dark only, the homepage's palette (#0a0a0a / #f5f5f5 / muted #a3a3a3, underline #404040), Quicksand and Azeret Mono self-hosted (source/fonts, @font-face in css/site.css; Google Fonts dropped). Light theme surfaces are overridden at the end of css/site.css; code blocks use a GitHub-dark palette (css/code.css); D3 charts and Excalidraw diagrams keep their light palette on framed light sheets (css/figures.css).
+- Family bar (_partial/siblings.ejs) at the top of every page, linking the sibling farhansadeek.com sites; the centred site headline is gone. The home page leads with the site name as its h1.
+- Tags render as muted `#tag` text (post meta, home list, tags cloud) instead of pills; post headers are left-aligned.
+- Hover link previews via https://www.farhansadeek.com/link-preview.js (layout.ejs), scoped to posts, the post list, about and archives; share cards now carry og:image (the farhansadeek.com card) and summary_large_image.

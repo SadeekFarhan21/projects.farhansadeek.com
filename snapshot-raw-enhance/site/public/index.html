@@ -8,12 +8,16 @@
   <meta name="description" content="A single inverse problem in DCT-domain reflectance coefficients and a smooth per-column illumination field, solved by block-coordinate alternation with a learned-ISTA c-step.">
   <meta property="og:title" content="Simultaneous Illumination Normalization and Sparse Image Compression via Unfolded Recovery">
   <meta property="og:description" content="ENGS 109 final project, Dartmouth College. Six experiments, including a falsification of the proposed identifiability gate.">
-  <meta property="og:image" content="figures/rate_distortion.png">
+  <meta property="og:image" content="https://snr.farhansadeek.com/figures/rate_distortion.png">
+  <meta property="og:url" content="https://snr.farhansadeek.com/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://snr.farhansadeek.com/">
   <link rel="icon" type="image/svg+xml" href="https://www.farhansadeek.com/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>
     window.renderDistillMathWithMathJax = function() {
-      const mathTags = document.querySelectorAll("d-title d-math, d-article d-math, d-appendix d-math");
+      const mathTags = document.querySelectorAll(".paper-head d-math, d-title d-math, d-article d-math, d-appendix d-math");
       for (const mathTag of mathTags) {
         const tex = mathTag.textContent.trim();
         const isBlock = mathTag.hasAttribute("block");
@@ -192,6 +196,10 @@
       d-byline .byline { grid-template-columns: 1fr 1fr 1fr; }
     }
   </style>
+  <link rel="preload" href="fonts/Quicksand-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js" defer></script>
+  <meta name="theme-color" content="#0a0a0a">
 </head>
 
 <body>
@@ -216,20 +224,33 @@
     }</script>
   </d-front-matter>
 
-  <d-title>
-    <h1>Simultaneous Illumination Normalization and Sparse Image Compression via Unfolded Recovery</h1>
-    <p>The traditional camera pipeline samples at Shannon&ndash;Nyquist rates, compresses to a sparse representation, and only afterwards performs illumination correction on the decoded image. We instead solve a single inverse problem in <em>(reflectance, illumination)</em> jointly, replacing the conventional CS&ndash;then&ndash;ISP order with one block-coordinate optimization. The joint pipeline beats sequential by up to <strong>4.7&nbsp;dB</strong> on textured scenes, and we report a clean failure mode on near-uniform scenes that explicitly <strong>falsifies</strong> the <d-math>\kappa(B^\top B)</d-math> identifiability gate one would naturally propose.</p>
-    <div class="button-container">
-      <a href="papers/paper.pdf" class="icon-btn secondary">
-        <i class="fa-solid fa-file-arrow-down"></i> Download PDF
-      </a>
-      <a href="https://github.com/SadeekFarhan21/Snapshot-RAW-Enhance" class="icon-btn secondary">
-        <i class="fa-solid fa-code"></i> View Code
-      </a>
-    </div>
-  </d-title>
+  <nav class="family" aria-label="Farhan Sadeek's sites">
+    <p class="family-crumb"><a href="https://www.farhansadeek.com">farhan sadeek</a> <span aria-hidden="true">/</span> <a href="https://research.farhansadeek.com" class="family-here">research</a></p>
+    <ul class="family-sites">
+      <li><a href="https://research.farhansadeek.com" aria-current="page">research</a></li>
+      <li><a href="https://projects.farhansadeek.com">projects</a></li>
+      <li><a href="https://writing.farhansadeek.com">writing</a></li>
+      <li><a href="https://academic.farhansadeek.com">notes</a></li>
+      <li><a href="https://photos.farhansadeek.com">photos</a></li>
+    </ul>
+  </nav>
 
-  <d-byline></d-byline>
+  <header class="paper-head">
+    <h1><b>Simultaneous Illumination Normalization</b> and Sparse Image Compression via Unfolded Recovery</h1>
+    <p class="venue">Published May 24, 2026</p>
+    <ul class="authors">
+      <li><a href="mailto:farhan.sadeek.29@dartmouth.edu">Farhan Sadeek</a></li>
+    </ul>
+    <p class="affiliation">Dartmouth College</p>
+    <ul class="links">
+      <li><a href="papers/paper.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Paper</span></a></li>
+      <li><a href="https://github.com/SadeekFarhan21/Snapshot-RAW-Enhance"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span></a></li>
+    </ul>
+    <p class="summary">The traditional camera pipeline samples at Shannon&ndash;Nyquist rates, compresses to a sparse representation, and only afterwards performs illumination correction on the decoded image. We instead solve a single inverse problem in <em>(reflectance, illumination)</em> jointly, replacing the conventional CS&ndash;then&ndash;ISP order with one block-coordinate optimization. The joint pipeline beats sequential by up to <strong>4.7&nbsp;dB</strong> on textured scenes, and we report a clean failure mode on near-uniform scenes that explicitly <strong>falsifies</strong> the <d-math>\kappa(B^\top B)</d-math> identifiability gate one would naturally propose.</p>
+  </header>
+
+  <d-title hidden></d-title>
+  <d-byline hidden></d-byline>
 
   <d-article>
 

@@ -10,16 +10,49 @@ html .toc-article * {
   overflow-wrap: break-word;
 }
 
-/* Fonts: Quicksand for text, Fragment Mono for code (loaded from Google Fonts
-   in head.ejs). The theme's `*` rule reads --aerlume-local-font, so setting
-   it switches every element; the Math rules below keep math in its own font. */
+/* Fonts: Quicksand for text, Azeret Mono for code, self-hosted like
+   farhansadeek.com (preloaded in head.ejs). The theme's `*` rule reads
+   --aerlume-local-font, so setting it switches every element; the Math rules
+   below keep math in its own font. */
+@font-face {
+  font-family: "Quicksand";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/quicksand-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Azeret Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/azeret-mono-v21-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* The farhansadeek.com palette, the same on every site in the family. Dark
+   only: there is no light theme to switch to. */
 :root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --underline: #404040;
+  --surface: #141414;
+  --line: #262626;
+  /* Long reading in the family's body gray (homepage, blog, research and
+     notes all read in #a3a3a3), with white links and bold */
+  --prose: var(--muted);
+  --font-mono: "Azeret Mono", "SFMono-Regular", "SF Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --aerlume-local-font: "Quicksand";
   /* Post blocks (code, tables, charts, diagrams, display math, details):
      one frame and one vertical rhythm, see "Post blocks" below. */
   --block-gap: 1.5rem;
   --block-radius: 8px;
-  --block-border: #e2e8f0;
+  --block-border: var(--line);
   --block-pad: 16px;
 }
 .index-about i,
@@ -37,7 +70,7 @@ pre *,
 .hljs *,
 .code-modal .code-modal-body pre,
 .lb-overlay .lb-counter {
-  font-family: "Fragment Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 /* Math: Temml renders LaTeX to MathML at build time (scripts/math.js), styled
@@ -46,8 +79,7 @@ pre *,
    - The theme's `*` font rule also hits every <mi>/<mo> inside <math>, which
      would set math in Quicksand. `math *` (0,0,1) outranks `*` and inherits
      the math font; Temml's class rules (.mathscr, mo.tml-prime) still win.
-   - Math takes the text color (the site has no dark theme today, but nothing
-     here hard-codes a color). Temml marks unknown commands in red (#b22222).
+   - Math takes the text color (nothing here hard-codes a color). Temml marks unknown commands in red (#b22222).
    - Inline math sits on the text baseline without stretching the line: the
      1.1em size matches Latin Modern's x-height to Quicksand's, and the flex
      row padding Temml adds for Chromium's line-breaking is dropped inline.
@@ -140,8 +172,8 @@ html .post-content .table-wrap {
   -webkit-overflow-scrolling: touch;
 }
 html .post-content .table-wrap:focus-visible {
-  outline: 2px solid #006cac;
-  outline-offset: 2px;
+  outline: 1px solid var(--muted);
+  outline-offset: 4px;
 }
 html .post-content .table-wrap > table {
   display: table;
@@ -281,9 +313,9 @@ html .about-content {
 }
 html .post-content p:not(.fig-source):not(.fig-hint),
 html .post-content li {
-  font-weight: 450;
-  font-size: 17px;
-  line-height: 1.7;
+  font-weight: 550;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 /* Chart text inside post text (sizes in figures.css). The theme's
@@ -291,6 +323,7 @@ html .post-content li {
    figures.css rules, which left the source line darker than the caption and
    the caption centred over left-aligned lines. */
 html .post-content .fig figcaption {
+  color: var(--muted-foreground);
   font-size: 0.875rem;
   line-height: 1.6;
   text-align: left;
@@ -336,7 +369,7 @@ html .post-content pre * {
   }
 }
 .toc-article a.is-active {
-  color: #4990E2 !important;
+  color: var(--text) !important;
   font-weight: 650;
 }
 
@@ -362,7 +395,7 @@ html .post-content pre * {
    Text with no explicit weight starts at 450; bold stays at 700, the font's
    maximum. */
 html body {
-  font-weight: 450;
+  font-weight: 550;
 }
 html body strong,
 html body b {
@@ -375,7 +408,7 @@ html .toc-article li.active > a {
   font-weight: 700;
 }
 html .toc-article a.is-trail {
-  color: #2f3339 !important;
+  color: var(--text) !important;
   font-weight: 700;
 }
 
@@ -415,27 +448,28 @@ html .post-container .post-meta {
   justify-content: center;
   gap: 0.35rem 0.6rem;
   margin: 0.9rem 0 1.4rem;
-  color: #334155;
+  color: var(--muted);
   font-size: 0.95rem;
   font-weight: 550;
 }
 html .post-container .post-meta .post-meta-sep {
-  color: #94a3b8;
+  color: var(--underline);
 }
-/* The reading time matters more than the date: bold and darker, date regular. */
+/* Date and reading time in one muted line, numbers in tabular figures. */
 html .post-container .post-meta .post-read {
-  color: #1f2937;
+  color: var(--muted);
   font-size: inherit;
-  font-weight: 700;
+  font-weight: 550;
 }
 html .post-container .post-meta .post-date {
-  color: #64748b;
-  font-weight: 400;
+  color: var(--muted);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
 }
 html .post-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.2rem 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -454,30 +488,29 @@ html .post-tags li::before,
 html .post-tags li::marker {
   content: none;
 }
+/* Tags read as plain muted text, `#llm`, like a hashtag in a sentence: no
+   chips. Hover brings them up to the text color. */
 html a.tag-pill {
   display: inline-block;
-  padding: 0.18rem 0.7rem;
-  border-radius: 999px;
-  background: #e8f1f9;
-  border: 1px solid #cfe0ef;
-  color: #0b4f7c !important;
-  font-size: 0.8rem;
-  font-weight: 650;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted) !important;
+  font-size: 0.875rem;
+  font-weight: 550;
   line-height: 1.5;
   text-decoration: none !important;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: color 150ms var(--ease);
 }
 html a.tag-pill::before {
   content: "#";
   margin-right: 1px;
-  opacity: 0.55;
 }
 html a.tag-pill:hover,
 html a.tag-pill:focus-visible {
-  background: #006cac;
-  border-color: #006cac;
-  color: #fff !important;
-  outline: none;
+  background: none;
+  color: var(--text) !important;
 }
 /* the home page list: pills under each title, date in a darker gray */
 html .post-preview .post-tags {
@@ -491,30 +524,30 @@ html .post-preview .post-info a h3 {
   text-overflow: clip;
 }
 html .post-preview a.tag-pill {
-  font-size: 0.75rem;
-  padding: 0.1rem 0.6rem;
+  font-size: 0.8125rem;
+  padding: 0;
 }
 /* The home page list shows each post's date on the right (the project's
    start, see tools/post-dates.json); the reading time is in the post header. */
 html .post-preview .post-time {
-  color: #5b6472 !important;
-  font-weight: 500;
+  color: var(--muted) !important;
+  font-weight: 550;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-/* Nav: the theme's #999 labels were too faint. Dark slate text, mid-slate
-   icons, accent for the current page, and a clear hover state. */
+/* Nav: muted labels and icons, white for hover and the current page, no
+   tint behind items but a faint surface on hover. */
 html .nav .contents ul li a span,
 html .nav .contents ul li button span {
-  color: #334155;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 550;
+  letter-spacing: normal;
 }
 html .nav .contents ul li a i,
 html .nav .contents ul li button i,
 html .nav .contents .nav-svg-icon {
-  color: #475569;
+  color: var(--muted);
 }
 html .nav .contents ul li a:hover span,
 html .nav .contents ul li button:hover span,
@@ -522,30 +555,30 @@ html .nav .contents ul li a:focus-visible span,
 html .nav .contents ul li button:focus-visible span,
 html .nav .contents ul li a:hover i,
 html .nav .contents ul li button:hover i {
-  color: #0b4f7c;
+  color: var(--text);
 }
 html .nav .contents ul li a:hover,
 html .nav .contents ul li button:hover {
-  background-color: #eef3f8;
+  background-color: var(--surface);
 }
 html .nav .contents ul li.active a span,
 html .nav .contents ul li.active a i {
-  color: #006cac;
-  font-weight: 700;
+  color: var(--text);
+  font-weight: 650;
 }
 html .nav .nav-toggle-btn {
-  color: #334155;
+  color: var(--muted);
 }
 
-/* Contrast pass (WCAG AA, measured on every page): links move from the theme's
-   #4990E2 (3.3:1) to the site accent #006cac (5.6:1); faint grays darken. */
+/* Links, as on farhansadeek.com: white text over a dim underline that
+   brightens on hover. No color of their own. */
 html .post-content a,
 html .about-content a,
 html .post-content a:visited {
-  color: #006cac;
+  color: var(--text);
 }
 html .post-content a:hover {
-  color: #0b4f7c;
+  color: var(--text);
 }
 /* Links in running text were marked by color alone (2.3:1 against the body
    text; WCAG 1.4.1 wants 3:1 or a non-color cue), so underline them. Classed
@@ -554,25 +587,29 @@ html .post-content a:hover {
 html .post-content a:not([class]),
 html .about-content a:not([class]) {
   text-decoration: underline;
+  text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 3px;
   border-bottom: 0;
+  transition: text-decoration-color 150ms var(--ease);
 }
 html .post-content a:not([class]):hover,
 html .about-content a:not([class]):hover {
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--text);
 }
 /* Classed links in running text (footnote refs etc.) get the same single
    text underline; the theme's border-bottom is dropped so no link is drawn
    with two rules. Image links (.excal-link) and pills are left alone. */
 html .post-content :is(p, li, td, th, blockquote, dd, figcaption) a:not(.tag-pill):not(.excal-link) {
   text-decoration: underline;
+  text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 3px;
   border-bottom: 0;
+  transition: text-decoration-color 150ms var(--ease);
 }
 html .post-content :is(p, li, td, th, blockquote, dd, figcaption) a:not(.tag-pill):not(.excal-link):is(:hover, :focus-visible) {
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--text);
 }
 /* Citations: scripts/cite-inline.js renders [3] inline on the baseline at
    the size of the surrounding text, and marks the References list
@@ -582,12 +619,19 @@ html .post-content a.cite {
   vertical-align: baseline;
   white-space: nowrap;
 }
-/* No underline on citations, even on hover: the brackets and link color
-   already mark them. Matches the running-text link rules' specificity. */
+/* No underline on citations, even on hover: the brackets already mark them,
+   and they sit in the muted color until hovered. Matches the running-text link rules' specificity. */
 html .post-content :is(p, li, td, th, blockquote, dd, figcaption) a.cite:not(.tag-pill):not(.excal-link),
 html .post-content :is(p, li, td, th, blockquote, dd, figcaption) a.cite:not(.tag-pill):not(.excal-link):is(:hover, :focus-visible) {
   text-decoration: none;
   border-bottom: 0;
+}
+html .post-content a.cite {
+  color: var(--muted);
+  transition: color 150ms var(--ease);
+}
+html .post-content a.cite:is(:hover, :focus-visible) {
+  color: var(--text);
 }
 /* Lists hang: the marker sits in a gutter at the text column's left edge
    and every line of an item, wrapped ones included, starts at the same x.
@@ -631,16 +675,16 @@ html .post-content blockquote {
 }
 html .toc-article a,
 html .toc-article .toc-text {
-  color: #5b6472;
+  color: var(--muted);
 }
 html .toc-article a.is-active,
 html .toc-article a.is-active .toc-text,
 html .toc-article li.active > a,
 html .toc-article li.active > a .toc-text {
-  color: #006cac !important;
+  color: var(--text) !important;
 }
 html .toc-article a.is-trail .toc-text {
-  color: #2f3339;
+  color: var(--text);
 }
 html .footer-copyright,
 html .footer-copyright a,
@@ -648,16 +692,18 @@ html .archive li span,
 html .archives-container .one-tag-list ul li > span,
 html .notfound .notfound-desc,
 html .post-preview .post-time {
-  color: #5b6472 !important;
+  color: var(--muted) !important;
 }
-/* 404 button: white on the theme's #4990E2 is 3.3:1; use the accent. */
+/* 404 button: an outlined surface button, like the preview cards. */
 html .notfound .notfound-btn {
-  background-color: #006cac;
-  box-shadow: 0 4px 12px rgb(0 108 172 / 0.25);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  box-shadow: none;
+  color: var(--text);
 }
 html .notfound .notfound-btn:hover,
 html .notfound .notfound-btn:focus-visible {
-  background-color: #0b4f7c;
+  background-color: #1f1f1f;
 }
 /* The disabled pager end ("Newer / First page") faded to 2.5:1 through
    opacity: 0.45. Show it at full opacity in a muted gray (4.8:1) instead. */
@@ -667,43 +713,45 @@ html .pager .is-disabled {
 html .pager .is-disabled,
 html .pager .is-disabled .pager-label,
 html .pager .is-disabled .pager-sub {
-  color: #6b7280;
+  color: #737373;
 }
-/* Hover text in the theme's #4990E2 is 3.0-3.3:1 on the white and tinted
-   backgrounds (post titles, tag cloud, archive links); use the accent. */
+/* Hover text (post titles, tag cloud, archive links) goes to white. */
 html .post-preview .post-info a h3:hover,
 html .one-tag-list .post-preview a .post-title:hover,
 html .tag-i:hover,
 html .post-container .post-meta a:hover,
 html .archives-container .one-tag-list ul li a span:hover,
 html .pager a:hover .pager-arrow {
-  color: #006cac;
+  color: var(--text);
 }
-/* Search dialog: the "search" button (#4990E2, 3.3:1), close icon (#999,
-   2.8:1), empty-state and snippet text (#979797, 2.9:1) and the pure-red
-   keyword highlight (4.0:1) all fell short. */
+/* Search dialog: white for the search action and matches, muted for the
+   close icon, empty state and snippets. */
 html .search-field .search-container .search-input #begin-search {
-  color: #006cac;
+  color: var(--text);
 }
 html .search-field .search-container .search-input button {
-  color: #5b6472;
+  color: var(--muted);
 }
 html .search-field .search-container .search-input button:hover,
 html .search-field .search-container .search-input button:focus-visible {
-  color: #2f3339;
+  color: var(--text);
 }
 html .search-field .search-result-container .no-search-result,
 html .search-field .search-result-container ul li ul li {
-  color: #5b6472;
+  color: var(--muted);
 }
+/* The matched keyword: white and underlined rather than red */
 html .search-field .red {
-  color: #b91c1c;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
 }
 html .tag-page-header .tag-page-description {
-  color: #5b6472;
+  color: var(--muted);
 }
 html .tag-page-header .tag-page-eyebrow {
-  color: #006cac;
+  color: var(--muted);
 }
 
 /* Reduced motion: the theme's fades, slides and hover transitions (the
@@ -739,15 +787,6 @@ html .tag-page-header .tag-page-eyebrow {
   }
 }
 
-/* The site headline above the page, in place of the theme's italic subtitle. */
-html .site-headline {
-  margin: 0;
-  font-family: "Quicksand", Helvetica, Arial, sans-serif;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #0b4f7c;
-}
 
 /* Phones: the site menu is a row of icons in the fixed top bar, always shown,
    in place of the hamburger and its drop-down list. The labels stay in the
@@ -807,8 +846,8 @@ html .site-headline {
   }
   html .nav .contents ul li.active a,
   html .nav .contents ul li a[aria-current="page"] {
-    background: #e3eef8;
-    color: #006cac;
+    background: var(--surface);
+    color: var(--text);
   }
   html .nav .contents ul li :is(a, button) > span {
     position: absolute !important;
@@ -871,14 +910,14 @@ html .post-list-pager {
 html .post-list-pager[hidden] {
   display: none;
 }
-/* Newer / Older: bold accent text without a bubble (no background or
-   border); underlined on hover, grey when there is no page that way. */
+/* Newer / Older: white text without a bubble (no background or border);
+   underlined on hover, dim when there is no page that way. */
 html .post-list-pager button {
   min-height: 44px;
   padding: 10px 4px;
   font: inherit;
   font-weight: 600;
-  color: #0b4f7c;
+  color: var(--text);
   background: none;
   border: 0;
   border-radius: 4px;
@@ -886,19 +925,21 @@ html .post-list-pager button {
 }
 html .post-list-pager button:hover:not(:disabled) {
   text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--text);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 html .post-list-pager button:disabled {
-  color: #6b7280;
+  color: #737373;
   cursor: default;
 }
 html .post-list-pager button:focus-visible {
-  outline: 2px solid #006cac;
-  outline-offset: 2px;
+  outline: 1px solid var(--muted);
+  outline-offset: 4px;
 }
 html .post-list-status {
-  color: #4b5563;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
   font-size: 0.9375rem;
 }
 
@@ -928,9 +969,9 @@ html .archives-container .one-tag-list ul li a {
 html .archives-container .one-tag-list ul li a span {
   margin-right: 0;
   min-width: 0;
-  color: #2f3339;
+  color: var(--text);
   font-size: 16px;
-  font-weight: 450;
+  font-weight: 550;
 }
 @media screen and (max-width: 680px) {
   html .archives-container .one-tag-list ul li a span {
@@ -949,16 +990,589 @@ html .post-container .post-meta .post-code {
   display: inline-flex;
   align-items: center;
   margin-left: 0.5rem;
-  color: #334155;
+  color: var(--muted);
   border-bottom: 0;
   text-decoration: none;
   vertical-align: -0.15em;
 }
 html .post-container .post-meta .post-code:is(:hover, :focus-visible) {
-  color: #006cac;
+  color: var(--text);
 }
-/* Tag pills in a post's header were drawn at the theme's post-meta weight
-   (350) while the home list's are 650; match the home list. */
+/* Tags in a post's header match the home list's weight (the theme's post-meta
+   rule asks for 350). */
 html .post-container .post-meta a.tag-pill {
-  font-weight: 650;
+  font-weight: 550;
+}
+
+/* ===================================================================
+   farhansadeek.com family theme. The page, type and links follow the
+   homepage (src/layouts/MinimalLayout.astro there): near-black ground,
+   Quicksand at 550, muted gray text with white underlined links. The rules
+   below turn the Aerlume theme's light surfaces dark; they sit last so they
+   win over aerlume.css at equal specificity.
+   =================================================================== */
+
+html,
+html body,
+.index-container {
+  background: var(--bg);
+  color: var(--text);
+}
+html body {
+  font-weight: 550;
+}
+::selection {
+  background: rgb(255 255 255 / 0.1);
+}
+/* One focus ring for every control, as on the homepage */
+:focus-visible {
+  outline: 1px solid var(--muted);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* A column a little narrower than the theme's 900px: about 75 characters of
+   post text, the width the homepage reads at. */
+@media screen and (min-width: 681px) {
+  .index-container .index-middle {
+    max-width: 760px;
+  }
+}
+/* The theme left room for a headline above the page; the family bar does
+   that job now, so the columns start just under it. */
+.index-container {
+  padding-top: 12px;
+}
+
+/* ---------------------------------------------------- family bar */
+
+.siblings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px clamp(24px, 4vw, 72px);
+  box-sizing: border-box;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.siblings p,
+.siblings ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.siblings p {
+  gap: 8px;
+}
+.siblings ul {
+  gap: 4px 16px;
+}
+.siblings li {
+  margin: 0;
+}
+.siblings a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.siblings a:hover,
+.siblings a.siblings-here,
+.siblings a.is-current {
+  color: var(--text);
+}
+.siblings-slash {
+  color: var(--underline);
+}
+
+/* ------------------------------------------------------- home title */
+
+.home-hero {
+  margin: 8px 0 36px;
+}
+.home-title {
+  margin: 0;
+  color: var(--text);
+  font-size: min(43.75px, 8.5vw);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+@media screen and (max-width: 680px) {
+  .home-hero {
+    margin: 4px 0 24px;
+  }
+}
+
+/* ------------------------------------------------------------- nav */
+
+html .nav {
+  color: var(--text);
+}
+html .nav.is-expanded .avatar-name,
+html .nav .avatar-name {
+  border-bottom-color: var(--line);
+}
+html .nav .avatar-name .name i {
+  color: var(--text);
+}
+html .nav .contents ul li button:focus-visible,
+html .nav .nav-toggle-btn:hover {
+  background-color: var(--surface);
+  color: var(--text);
+}
+html .nav .contents ul li button:focus-visible span {
+  color: var(--text);
+}
+html .nav .contents ul li.active a {
+  background-color: var(--surface);
+}
+@media screen and (max-width: 680px) {
+  /* The phone bar (icons for the site's pages) stays fixed at the top in the
+     page's own color, and the family bar starts below it. */
+  html body {
+    padding-top: 48px;
+  }
+  html .site-nav-toggle {
+    background-color: rgb(10 10 10 / 0.92);
+    border-bottom-color: var(--line);
+  }
+  html .site-nav-toggle button .btn-bar {
+    background: var(--muted);
+  }
+  html .nav .contents {
+    background-color: var(--surface);
+    border-color: var(--line);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+  }
+  .siblings {
+    padding: 14px 16px 6px;
+  }
+  .index-container {
+    padding-top: 4px;
+  }
+  /* The theme's column is a flex-start flex item, so on phones it shrank to
+     its content (339 of 358px on the home list) and the right edge wandered
+     page to page. Fill the width so both margins are the same 16px. */
+  .index-container .index-middle {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------- search */
+
+html .search-field {
+  background-color: rgb(0 0 0 / 0.6);
+}
+html .search-field .search-container {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+}
+html .search-field .search-container .search-input {
+  border-bottom-color: var(--line);
+}
+html .search-field .search-container .search-input button:focus-visible {
+  background: #1f1f1f;
+}
+html .search-field .search-container .search-input input {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+html .search-field .search-container .search-input input::placeholder {
+  color: #737373;
+}
+html .search-field .search-container .search-input input:focus {
+  border-color: var(--muted);
+}
+html .search-field .search-result-container::-webkit-scrollbar-thumb {
+  background-color: var(--underline);
+}
+html .search-field .search-result-container ul li:hover {
+  background-color: #1f1f1f;
+}
+html .search-field .search-result-container ul li a {
+  color: var(--text);
+}
+
+/* -------------------------------------------------------- post list */
+
+html .post-preview-container {
+  border-top-color: var(--line);
+}
+html .post-preview {
+  border-bottom-color: var(--line);
+}
+html .post-preview:hover {
+  background-color: transparent;
+}
+html .post-preview .post-info a {
+  text-decoration: none;
+}
+html .post-preview .post-info a h3 {
+  color: var(--text);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+html .post-preview .post-info a:hover h3,
+html .post-preview .post-info a h3:hover,
+html .post-preview .post-info a:focus-visible h3 {
+  color: var(--text);
+  text-decoration-color: var(--underline);
+}
+
+/* ----------------------------------------------------------- pager */
+
+html .pager a {
+  color: var(--text);
+}
+html .pager a:hover {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--text);
+}
+html .pager a:active {
+  background-color: #1f1f1f;
+}
+html .pager .pager-arrow {
+  color: var(--muted);
+}
+html .pager .pager-label {
+  color: var(--text);
+}
+html .pager .pager-sub {
+  color: var(--muted);
+}
+
+/* ------------------------------------------------ tags and archives */
+
+html .tags a {
+  color: var(--muted);
+}
+html .tags a:hover {
+  color: var(--text);
+}
+html .tag-page-header {
+  border-bottom-color: var(--line);
+}
+html .tag-page-header h1 {
+  color: var(--text);
+}
+html .one-tag-list .listing-seperator .tag-text,
+html .archives-container .one-tag-list .listing-seperator {
+  color: var(--text);
+}
+html .one-tag-list .listing-seperator::after,
+html .archives-container .one-tag-list .listing-seperator::after {
+  background: var(--line);
+}
+html .one-tag-list .fa-tag {
+  color: var(--muted);
+}
+html .one-tag-list .post-preview {
+  border-left-color: var(--line);
+}
+html .one-tag-list .post-preview:hover {
+  border-left-color: var(--muted);
+}
+html .one-tag-list .post-preview a .post-title {
+  color: var(--text);
+}
+/* The tag cloud reads like the tags under each post: `#llm` in muted text,
+   white on hover, no chips. */
+html .tag-i {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.6;
+  transition: color 150ms var(--ease);
+}
+/* (the theme hides .tag-i:before; bring it back for the #) */
+html .tag-i::before {
+  content: "#";
+  display: inline;
+}
+html .tags {
+  gap: 4px 16px;
+}
+html .tag-i:hover {
+  background: none;
+  color: var(--text);
+}
+html .tag-page-header .tag-page-eyebrow {
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: normal;
+}
+html .archives-container .one-tag-list ul li a {
+  color: var(--text);
+}
+html .archives-container .one-tag-list ul li span,
+html .archive li span {
+  color: var(--muted) !important;
+}
+
+/* ------------------------------------------------------------ posts */
+
+/* Post headers line up on the left like the rest of the family, not centred */
+html .post-container .post-title {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+html .post-container .post-meta,
+html .post-container .post-meta .post-tags {
+  justify-content: flex-start;
+}
+html .post-container .post-meta {
+  border-bottom-color: var(--line);
+}
+html .post-container .post-meta a {
+  color: var(--muted);
+}
+html .post-container .post-meta a:hover {
+  color: var(--text);
+}
+html .article-content,
+html .post-content,
+html .post-content p,
+html .post-content li,
+html .post-content ol li {
+  color: var(--prose);
+}
+html .post-content :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--text);
+  font-weight: 600;
+}
+html .post-content h1,
+html .post-content h2 {
+  border-bottom-color: var(--line);
+}
+html .post-content strong,
+html .post-content b {
+  color: var(--text);
+}
+html .post-content hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+}
+html .post-content table {
+  border-color: var(--line);
+}
+html .post-content table td {
+  border-bottom-color: var(--line);
+}
+html .post-content table th {
+  border-bottom: 1px solid var(--underline);
+  background-color: var(--surface);
+  color: var(--text);
+}
+html .post-content table tbody tr:nth-child(even) td {
+  background-color: #0f0f0f;
+}
+html .post-content table tbody tr:hover td {
+  background-color: var(--surface);
+}
+html .post-content blockquote {
+  border-left: 2px solid var(--underline);
+  background-color: transparent;
+}
+html .post-content blockquote p {
+  color: var(--muted);
+}
+html .post-content img:not(.excal img) {
+  border-radius: var(--block-radius);
+}
+/* Chart captions in the family's body gray, like the charts' other text */
+html .post-content .fig figcaption {
+  color: var(--muted);
+}
+
+/* ------------------------------------------- theme code chrome, footer */
+
+html .highlight {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--code-ink, var(--text));
+}
+html .highlight .gutter pre {
+  background-color: var(--surface);
+  color: #737373;
+}
+html .highlight .code pre {
+  background-color: var(--surface);
+}
+html .code-lang {
+  background-color: var(--surface);
+  color: var(--muted);
+}
+html .btn-view-raw {
+  background-color: var(--surface);
+  color: var(--muted);
+}
+html .btn-view-raw:hover {
+  background-color: #1f1f1f;
+  color: var(--text);
+}
+html .footer,
+html .footer-bottom,
+html .footer-copyright {
+  color: var(--muted) !important;
+}
+html .footer::before {
+  background-color: var(--line);
+}
+html .footer-copyright a {
+  color: var(--muted) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+}
+html .footer-copyright a:hover {
+  color: var(--text) !important;
+  text-decoration-color: var(--text);
+}
+html .list-inline.text-center li {
+  background-color: var(--surface);
+}
+
+/* -------------------------------------------------- contents (TOC) */
+
+html .toc-article {
+  border-top-color: var(--line);
+}
+/* "contents", lowercase and muted like the homepage's section labels, with
+   no accent bar */
+html .toc-article .toc-heading {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: normal;
+  text-transform: lowercase;
+}
+html .toc-article .toc-heading::before {
+  display: none;
+}
+html .toc-article li {
+  border-left-color: var(--line);
+}
+html .toc-article li.active {
+  border-left-color: var(--text);
+}
+html .toc-article li:hover > a {
+  color: var(--text);
+}
+html .toc-fixed::-webkit-scrollbar-thumb {
+  background-color: var(--line);
+}
+
+/* ------------------------------------------------------------- 404 */
+
+html .notfound .notfound-title {
+  color: var(--text);
+}
+html .notfound .notfound-desc {
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------- family frame */
+
+/* The homepage is 1440px wide only because its ASCII picture sits beside the
+   text. This site has no picture, so on desktop the frame is sized to what
+   the page holds and centred: the 72px menu column, a 24px gap and the 760px
+   text column (856px), plus the 24px gap and 220px contents list on posts
+   (1100px), or the text column alone where there is no menu (404). 40px at
+   each side keeps a post's full 760px column at the 1181px breakpoint. The
+   bar takes the same width and padding, so its crumb and links line up with
+   the menu column's left edge and the page's right edge. */
+@media screen and (min-width: 1181px) {
+  body {
+    --frame: calc(72px + 24px + 760px);
+    --frame-gutter: 40px;
+  }
+  body:has(.index-container > .index-right) {
+    --frame: calc(72px + 24px + 760px + 24px + 220px);
+  }
+  body:not(:has(.index-container > .index-left)) {
+    --frame: 760px;
+  }
+  .siblings {
+    max-width: calc(var(--frame) + 2 * var(--frame-gutter));
+    padding: 18px var(--frame-gutter);
+  }
+  .index-container {
+    max-width: calc(var(--frame) + 2 * var(--frame-gutter));
+    margin: 0 auto;
+    padding: 40px var(--frame-gutter) 0;
+    column-gap: 24px;
+  }
+  .index-container .index-left.is-collapsed {
+    flex-basis: 72px;
+  }
+  .home-hero {
+    margin: 0 0 36px;
+  }
+}
+
+/* Phones keep the crumb alone, as on every family site; the fixed icon bar
+   carries the navigation there */
+@media screen and (max-width: 639px) {
+  .siblings ul {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------- family theme */
+
+/* No link is left to the browser: unstyled ones were Chrome's dark-scheme
+   blue (#9e9eff). Text links are white, menu links muted until hovered or
+   current, as in the blog's sidebar. */
+html a {
+  color: var(--text);
+}
+html .nav a {
+  color: var(--muted);
+}
+html .nav a:hover,
+html .nav a[aria-current="page"] {
+  color: var(--text);
+}
+/* Post titles in the list are links like everywhere in the family: white
+   over the dim underline, brightening on hover (the blog's list does this) */
+html .post-preview .post-info a h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+html .post-preview .post-info a:hover h3 {
+  text-decoration-color: var(--text);
+}
+/* Headings at the family's one weight (the homepage's name is 600) */
+html .post-content h1,
+html .post-content h2,
+html .post-content h3,
+html .post-content h4,
+html .post-container h1 {
+  font-weight: 600;
 }

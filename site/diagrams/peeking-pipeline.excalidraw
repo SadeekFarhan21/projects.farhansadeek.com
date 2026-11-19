@@ -5,7 +5,7 @@
   "elements": [
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#f5f5f5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -42,7 +42,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#a3a3a3",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -79,7 +79,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#006cac",
+      "strokeColor": "#6aa8eb",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -116,7 +116,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#006cac",
+      "strokeColor": "#6aa8eb",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -153,7 +153,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#737373",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -191,8 +191,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#c0572a",
-      "backgroundColor": "#fbe3d5",
+      "strokeColor": "#e0884f",
+      "backgroundColor": "#2b1a10",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -229,7 +229,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -266,7 +266,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#c0572a",
+      "strokeColor": "#e0884f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -317,8 +317,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
-      "backgroundColor": "#e3eef8",
+      "strokeColor": "#8a8a8a",
+      "backgroundColor": "#171717",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -355,7 +355,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#f5f5f5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -392,8 +392,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -426,7 +426,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -463,8 +463,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -497,7 +497,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -534,8 +534,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -568,7 +568,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -605,8 +605,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -639,7 +639,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -676,7 +676,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -727,7 +727,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#006cac",
+      "strokeColor": "#6aa8eb",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -764,8 +764,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
-      "backgroundColor": "#cfe3f3",
+      "strokeColor": "#8a8a8a",
+      "backgroundColor": "#1c1c1c",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -806,7 +806,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -843,7 +843,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -894,7 +894,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#006cac",
+      "strokeColor": "#6aa8eb",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -931,8 +931,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
-      "backgroundColor": "#cfe3f3",
+      "strokeColor": "#8a8a8a",
+      "backgroundColor": "#1c1c1c",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -973,7 +973,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1010,7 +1010,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -1061,7 +1061,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#006cac",
+      "strokeColor": "#6aa8eb",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1098,7 +1098,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#a3a3a3",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1135,8 +1135,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#2f7a54",
-      "backgroundColor": "#dcefe3",
+      "strokeColor": "#5bb486",
+      "backgroundColor": "#10241a",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -1173,7 +1173,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1210,7 +1210,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1247,7 +1247,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#f5f5f5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1284,7 +1284,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1321,8 +1321,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#c0572a",
-      "backgroundColor": "#fbe3d5",
+      "strokeColor": "#e0884f",
+      "backgroundColor": "#2b1a10",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -1359,7 +1359,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1396,7 +1396,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#c0572a",
+      "strokeColor": "#e0884f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -1447,8 +1447,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
-      "backgroundColor": "#e3eef8",
+      "strokeColor": "#8a8a8a",
+      "backgroundColor": "#171717",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -1489,7 +1489,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#f5f5f5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1526,8 +1526,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -1560,7 +1560,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1597,8 +1597,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -1631,7 +1631,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1668,8 +1668,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -1702,7 +1702,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1739,8 +1739,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -1773,7 +1773,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1810,8 +1810,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -1844,7 +1844,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -1881,7 +1881,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -1932,7 +1932,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -1983,8 +1983,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#7d5ba6",
-      "backgroundColor": "#ebe3f6",
+      "strokeColor": "#a58bd6",
+      "backgroundColor": "#1f1729",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -2025,7 +2025,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -2062,7 +2062,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#7d5ba6",
+      "strokeColor": "#a58bd6",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -2113,7 +2113,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#7d5ba6",
+      "strokeColor": "#b59ce0",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -2150,8 +2150,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
-      "backgroundColor": "#cfe3f3",
+      "strokeColor": "#8a8a8a",
+      "backgroundColor": "#1c1c1c",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -2196,7 +2196,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -2233,7 +2233,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -2284,7 +2284,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -2335,8 +2335,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
-      "backgroundColor": "#cfe3f3",
+      "strokeColor": "#8a8a8a",
+      "backgroundColor": "#1c1c1c",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -2377,7 +2377,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -2414,8 +2414,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
-      "backgroundColor": "#cfe3f3",
+      "strokeColor": "#8a8a8a",
+      "backgroundColor": "#1c1c1c",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -2456,7 +2456,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -2493,7 +2493,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -2544,7 +2544,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
+      "strokeColor": "#8a8a8a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -2595,8 +2595,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#2f7a54",
-      "backgroundColor": "#dcefe3",
+      "strokeColor": "#5bb486",
+      "backgroundColor": "#10241a",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -2645,7 +2645,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -2682,7 +2682,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#2f7a54",
+      "strokeColor": "#5bb486",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -2733,7 +2733,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#2f7a54",
+      "strokeColor": "#5bb486",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -2788,8 +2788,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#0b4f7c",
-      "backgroundColor": "#e3eef8",
+      "strokeColor": "#8a8a8a",
+      "backgroundColor": "#171717",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -2830,7 +2830,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -2867,7 +2867,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
+      "strokeColor": "#404040",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
@@ -2918,7 +2918,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
+      "strokeColor": "#a3a3a3",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -2955,8 +2955,8 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#5b7a95",
-      "backgroundColor": "#f1f6fb",
+      "strokeColor": "#404040",
+      "backgroundColor": "#121212",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "dashed",
@@ -2993,7 +2993,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -3030,7 +3030,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#a3a3a3",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -3067,7 +3067,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -3104,7 +3104,7 @@
     },
     {
       "angle": 0,
-      "strokeColor": "#374151",
+      "strokeColor": "#e5e5e5",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
@@ -3141,7 +3141,7 @@
     }
   ],
   "appState": {
-    "viewBackgroundColor": "#ffffff",
+    "viewBackgroundColor": "#0a0a0a",
     "gridSize": 20
   },
   "files": {}
