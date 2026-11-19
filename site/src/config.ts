@@ -1,7 +1,7 @@
 // Site-wide settings, read by the layouts, feeds and plain-text index.
 export default {
   url: "https://projects.farhansadeek.com",
-  title: "Farhan Sadeek · Projects",
+  title: "Farhan's Projects",
   description:
     "Projects by Farhan Sadeek: storage engines, exchanges, trading research, compilers, kernels and ML systems, each built from scratch and written up with its measurements.",
   keywords: "Farhan Sadeek,projects,systems,trading,machine learning",
