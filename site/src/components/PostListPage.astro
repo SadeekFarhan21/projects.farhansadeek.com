@@ -1,0 +1,42 @@
+---
+import SidebarLayout from "@/layouts/SidebarLayout.astro";
+import PostRow from "@/components/PostRow.astro";
+import Pager from "@/components/Pager.astro";
+import type { Post } from "@/utils/posts";
+import "@/styles/page.css";
+
+// A page of posts in named groups (an archive's years, one tag): the intro,
+// then each group under its label with the count, like the home page.
+type Props = {
+  title: string;
+  intro: string;
+  groups: { name: string; id?: string; posts: Post[] }[];
+  dateFormat?: string;
+};
+const { title, intro, groups, dateFormat } = Astro.props;
+---
+
+<SidebarLayout title={title} noindex>
+  <main id="main-content" class="page archive-list">
+    <h1 class="sr-only">{title}</h1>
+    <p class="page-intro">{intro}</p>
+    <div data-post-list=".post-row">
+      {
+        groups.map(group => (
+          <section aria-labelledby={`group-${group.id ?? group.name}`} data-post-group>
+            <div class="page-label">
+              <h2 id={`group-${group.id ?? group.name}`}>{group.name}</h2>
+              <span class="page-count">
+                {group.posts.length} {group.posts.length === 1 ? "post" : "posts"}
+              </span>
+            </div>
+            <ol class="page-list">
+              {group.posts.map(post => <PostRow post={post} dateFormat={dateFormat} />)}
+            </ol>
+          </section>
+        ))
+      }
+    </div>
+    <Pager />
+  </main>
+</SidebarLayout>

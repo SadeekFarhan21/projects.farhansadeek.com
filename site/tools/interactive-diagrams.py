@@ -4,7 +4,7 @@
 For diagrams/<name>.links.json ({element id: {"href": "#section", "tip": "..."}}),
 each listed box gets that link, the diagram is rendered to SVG with the site's
 fonts, and every link gets a tooltip. The result goes to
-source/img/diagrams/<name>.svg, which tools/embed-diagrams.py inlines in the post
+public/img/diagrams/<name>.svg, which tools/embed-diagrams.py inlines in the post
 in place of the WebP, so hovering a box highlights it and clicking it jumps to
 the section that explains it.
 
@@ -20,7 +20,7 @@ import tempfile
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 DIAGRAMS = SITE / "diagrams"
-OUT = SITE / "source" / "img" / "diagrams"
+OUT = SITE / "public" / "img" / "diagrams"
 RENDER = SITE / "tools" / "excalidraw" / "render_excalidraw.py"
 
 

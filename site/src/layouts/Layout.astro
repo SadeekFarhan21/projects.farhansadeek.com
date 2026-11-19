@@ -1,0 +1,118 @@
+---
+import { Font } from "astro:assets";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import config from "@/config";
+import "@/styles/global.css";
+
+type Props = {
+  /** The page's own name; the site's title is added after it. */
+  title?: string;
+  /** Shorter name for the browser tab, when the title would truncate there. */
+  tabTitle?: string;
+  description?: string;
+  /** Aggregate pages (tags, archive) are kept out of search results. */
+  noindex?: boolean;
+  /** Article metadata for post pages. */
+  article?: { published: Date; modified?: Date };
+};
+
+const { title, tabTitle, description = config.description, noindex = false, article } = Astro.props;
+
+const pageTitle = title ? `${title} | ${config.title}` : config.title;
+const tab = tabTitle ? `${tabTitle} | ${config.title}` : pageTitle;
+// Link previews name the site on the home page and the page elsewhere
+const shareTitle = title ?? config.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const structuredData = article
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+      headline: title,
+      description,
+      author: { "@type": "Person", name: config.author },
+      publisher: { "@type": "Organization", name: config.title },
+      datePublished: article.published.toISOString(),
+      ...(article.modified && { dateModified: article.modified.toISOString() }),
+    }
+  : { "@context": "https://schema.org", "@type": "WebSite", name: config.title, url: config.url };
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta name="description" content={description} />
+    <meta name="keywords" content={config.keywords} />
+    <meta name="author" content={config.author} />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{tab}</title>
+
+    <!-- Link previews: the farhansadeek.com card, shared by every site in the family -->
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={config.title} />
+    <meta property="og:locale" content="en_US" />
+    {
+      article && (
+        <>
+          <meta property="article:author" content={config.author} />
+          <meta property="article:published_time" content={article.published.toISOString()} />
+          {article.modified && (
+            <meta property="article:modified_time" content={article.modified.toISOString()} />
+          )}
+        </>
+      )
+    }
+    <meta property="og:image" content="https://farhansadeek.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Farhan Sadeek beside an ASCII render of Everest" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://farhansadeek.com/og-image.jpg" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="alternate" type="application/atom+xml" title={config.title} href="/atom.xml" />
+    <link rel="alternate" type="text/plain" title={`${config.title} (plain-text index)`} href="/projects.txt" />
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
+
+    <Font cssVariable="--font-quicksand" preload />
+    <Font cssVariable="--font-azeret-mono" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+    <slot name="head" />
+
+    <SpeedInsights />
+    <Analytics />
+
+    <!-- Hover previews for links and the phone dials, shared by every farhansadeek.com site -->
+    <script
+      is:inline
+      src="https://www.farhansadeek.com/link-preview.js"
+      data-scope=".post-content, .home, .archive-list, .tag-list"
+      data-skip=".tag-pill"
+      defer></script>
+    <script is:inline src="https://www.farhansadeek.com/site-wheel.js" defer></script>
+  </head>
+  <body
+    class="bg-background font-app text-muted-foreground antialiased selection:bg-white/10 flex min-h-svh flex-col"
+  >
+    <slot />
+  </body>
+</html>

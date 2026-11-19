@@ -1,0 +1,33 @@
+---
+import PostListPage from "@/components/PostListPage.astro";
+import { getPosts, yearMonth } from "@/utils/posts";
+import dayjs from "dayjs";
+
+// One month of the archive (/archive/2026/09/), as the Hexo site had
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const keys = new Map<string, { year: number; month: number }>();
+  for (const p of posts) {
+    const ym = yearMonth(p.data.date);
+    keys.set(`${ym.year}-${ym.month}`, ym);
+  }
+  return [...keys.values()].map(({ year, month }) => ({
+    params: { year: String(year), month: String(month).padStart(2, "0") },
+    props: {
+      label: dayjs(new Date(year, month - 1, 1)).format("MMMM YYYY"),
+      posts: posts.filter(p => {
+        const ym = yearMonth(p.data.date);
+        return ym.year === year && ym.month === month;
+      }),
+    },
+  }));
+}
+const { label, posts } = Astro.props;
+---
+
+<PostListPage
+  title={`Archive: ${label}`}
+  intro={`${posts.length} ${posts.length === 1 ? "write-up" : "write-ups"} from ${label}.`}
+  groups={[{ name: label, posts }]}
+  dateFormat="MMM D"
+/>

@@ -2,9 +2,9 @@
 """Embed Excalidraw renders in the posts.
 
 For each diagram in ALT below:
-  diagrams/png/<name>.png  (4-5k px wide render, kept out of source/ so it is not deployed)
-  -> source/img/diagrams/<name>.webp  (2400 px wide, what the posts load)
-and every <figure data-figure="diagram:<name>"></figure> in source/_posts is
+  diagrams/png/<name>.png  (4-5k px wide render, kept out of public/ so it is not deployed)
+  -> public/img/diagrams/<name>.webp  (2400 px wide, what the posts load)
+and every <figure data-figure="diagram:<name>"></figure> in src/content/posts is
 replaced with an <img> figure that opens full size on click.
 
 Re-render a diagram after editing site/diagrams/<name>.excalidraw with the
@@ -21,10 +21,10 @@ import sys
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 PNG = SITE / "diagrams" / "png"
-IMG = SITE / "source" / "img" / "diagrams"
-POSTS = SITE / "source" / "_posts"
+IMG = SITE / "public" / "img" / "diagrams"
+POSTS = SITE / "src" / "content" / "posts"
 # Drafts get the same swap, so a post reads the same before and after publishing.
-DRAFTS = SITE / "source" / "_drafts"
+DRAFTS = SITE / "src" / "content" / "drafts"
 WIDTH = 2400
 
 ALT = {

@@ -1,0 +1,47 @@
+---
+// Newer / Older under a list that public/js/post-list.js pages to the
+// screen. Hidden until the script finds more posts than fit.
+---
+
+<nav class="post-list-pager" aria-label="Pages" hidden>
+  <button type="button" data-page="newer">&larr; Newer</button>
+  <span class="post-list-status" aria-live="polite"></span>
+  <button type="button" data-page="older">Older &rarr;</button>
+</nav>
+<script is:inline src="/js/post-list.js" defer></script>
+
+<style>
+  .post-list-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 1.5rem 0 0;
+  }
+  .post-list-pager[hidden] {
+    display: none;
+  }
+  /* White text without a bubble; underlined on hover, dim when there is no
+     page that way */
+  button {
+    min-height: 44px;
+    padding: 10px 4px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--foreground);
+    background: none;
+    border: 0;
+  }
+  button:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  button:disabled {
+    color: #737373;
+    cursor: default;
+  }
+  .post-list-status {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

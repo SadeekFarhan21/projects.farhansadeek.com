@@ -1,0 +1,56 @@
+/* The page column every list page shares, from writing.farhansadeek.com's
+   home page (src/pages/index.astro there): one text size, an intro, then
+   sections named a step above the text with a rule beneath. */
+.page {
+  max-width: 52.5rem;
+  font-size: var(--type-size);
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+.page-intro {
+  margin: 0;
+}
+.page-intro a {
+  color: var(--foreground);
+  text-decoration-line: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.page-intro a:hover {
+  text-decoration-color: var(--foreground);
+}
+.page-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3rem 0 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--type-size);
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+/* The section's name reads a step above the page's one text size */
+.page-label h2 {
+  font: inherit;
+  font-size: calc(var(--type-size) + 2px);
+  font-weight: 600;
+  color: var(--foreground);
+}
+.page-label .page-count {
+  font-variant-numeric: tabular-nums;
+}
+.page-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Phones: the side margin every family subsite uses, under the bar */
+@media (max-width: 767px) {
+  .page {
+    padding: 24px 20px 3rem;
+  }
+}

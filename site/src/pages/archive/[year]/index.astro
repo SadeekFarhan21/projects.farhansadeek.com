@@ -1,0 +1,22 @@
+---
+import PostListPage from "@/components/PostListPage.astro";
+import { getPosts, yearMonth } from "@/utils/posts";
+
+// One year of the archive (/archive/2026/), as the Hexo site had
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const years = [...new Set(posts.map(p => yearMonth(p.data.date).year))];
+  return years.map(year => ({
+    params: { year: String(year) },
+    props: { year, posts: posts.filter(p => yearMonth(p.data.date).year === year) },
+  }));
+}
+const { year, posts } = Astro.props;
+---
+
+<PostListPage
+  title={`Archive: ${year}`}
+  intro={`${posts.length} ${posts.length === 1 ? "write-up" : "write-ups"} from ${year}.`}
+  groups={[{ name: String(year), posts }]}
+  dateFormat="MMM D"
+/>

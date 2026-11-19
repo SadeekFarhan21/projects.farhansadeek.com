@@ -9,12 +9,13 @@
 // `pnpm publish` (without "run") is pnpm's npm-registry command, which refuses
 // here because the package is private.
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const drafts = path.join(site, "source", "_drafts");
+const drafts = path.join(site, "src", "content", "drafts");
+const posts = path.join(site, "src", "content", "posts");
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const noPush = args.includes("--no-push");
@@ -30,13 +31,13 @@ const available = existsSync(drafts)
   : [];
 const missing = wanted.filter(s => !available.includes(s));
 if (missing.length) {
-  console.error(`Not in source/_drafts: ${missing.join(", ")}`);
+  console.error(`Not in src/content/drafts: ${missing.join(", ")}`);
   console.error(`Drafts: ${available.join(", ") || "(none)"}`);
   process.exit(1);
 }
 const slugs = wanted.length ? wanted : available;
 if (!slugs.length) {
-  console.log("Nothing to publish: source/_drafts is empty.");
+  console.log("Nothing to publish: src/content/drafts is empty.");
   process.exit(0);
 }
 
@@ -48,14 +49,32 @@ if (dryRun) process.exit(0);
 const dirty = out("git", ["status", "--porcelain", "--", "."])
   .split("\n")
   .filter(Boolean)
-  .filter(l => !l.slice(3).startsWith("site/source/_drafts/") && !l.slice(3).startsWith("site/source/_posts/"));
+  .filter(l => !l.slice(3).startsWith("site/src/content/drafts/") && !l.slice(3).startsWith("site/src/content/posts/"));
 if (dirty.length) {
   console.error("\nUncommitted changes outside the posts; commit or stash them first:");
   console.error(dirty.map(l => "  " + l).join("\n"));
   process.exit(1);
 }
 
-for (const s of slugs) run("npx", ["hexo", "publish", s]);
+// Move each draft into the posts. A draft without a date gets the current
+// New York time, the way `hexo publish` stamped one.
+const now = () => {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+    }).formatToParts(new Date()).map(x => [x.type, x.value]),
+  );
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`;
+};
+for (const s of slugs) {
+  const from = path.join(drafts, `${s}.md`);
+  let text = readFileSync(from, "utf8");
+  const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (front && !/^date:/m.test(front[1])) text = text.replace(/^---\r?\n/, `---\ndate: ${now()}\n`);
+  writeFileSync(path.join(posts, `${s}.md`), text);
+  unlinkSync(from);
+}
 
 console.log("\nBuilding to check the site...");
 run("npm", ["run", "build"]);
@@ -66,8 +85,8 @@ const rel = p => path.relative(repoRoot, path.join(site, p));
 // Untracked drafts have nothing to stage (and naming a path git does not know
 // makes `git add` fail); other drafts stay out of the commit.
 const paths = [
-  rel("source/_posts"),
-  ...slugs.map(s => rel(`source/_drafts/${s}.md`)).filter(p => out("git", ["ls-files", "--", p], repoRoot)),
+  rel("src/content/posts"),
+  ...slugs.map(s => rel(`src/content/drafts/${s}.md`)).filter(p => out("git", ["ls-files", "--", p], repoRoot)),
 ];
 run("git", ["add", "-A", "--", ...paths], { cwd: repoRoot });
 const msg =

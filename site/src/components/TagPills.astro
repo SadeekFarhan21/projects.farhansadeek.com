@@ -1,0 +1,49 @@
+---
+import { tagUrl } from "@/utils/posts";
+
+// Tags as plain muted text, `#llm`, like a hashtag in a sentence. Hover
+// brings them up to the text color.
+type Props = { tags: string[]; class?: string };
+const { tags, class: className } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class:list={["tag-pills", className]} aria-label="Tags">
+      {tags.map(tag => (
+        <li>
+          <a class="tag-pill" href={tagUrl(tag)} title={`All posts tagged ${tag}`}>
+            {tag}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .tag-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tag-pill {
+    color: var(--muted-foreground);
+    font-size: var(--type-size);
+    font-weight: 550;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .tag-pill::before {
+    content: "#";
+    margin-right: 1px;
+  }
+  .tag-pill:hover,
+  .tag-pill:focus-visible {
+    color: var(--foreground);
+  }
+</style>

@@ -1,7 +1,19 @@
 {
+  "framework": "astro",
   "buildCommand": "pnpm build",
-  "outputDirectory": "public",
+  "outputDirectory": "dist",
   "installCommand": "pnpm install",
+  "headers": [
+    {
+      "source": "/projects.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/about",
@@ -64,16 +76,6 @@
       "permanent": true
     },
     {
-      "source": "/search",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/search/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/rss.xml",
       "destination": "/atom.xml",
       "permanent": true
@@ -87,17 +89,6 @@
       "source": "/page/:n(\\d+)/",
       "destination": "/",
       "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/projects.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        }
-      ]
     }
   ]
 }

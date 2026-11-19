@@ -1,0 +1,20 @@
+---
+import PostListPage from "@/components/PostListPage.astro";
+import { getPosts, yearMonth } from "@/utils/posts";
+
+const posts = await getPosts();
+const years = new Map<number, typeof posts>();
+for (const post of posts) {
+  const { year } = yearMonth(post.data.date);
+  if (!years.has(year)) years.set(year, []);
+  years.get(year)!.push(post);
+}
+const groups = [...years.entries()].map(([year, list]) => ({ name: String(year), posts: list }));
+---
+
+<PostListPage
+  title="Archive"
+  intro={`${posts.length} write-ups, newest first.`}
+  groups={groups}
+  dateFormat="MMM D"
+/>

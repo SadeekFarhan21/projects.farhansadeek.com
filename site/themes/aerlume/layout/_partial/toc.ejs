@@ -1,8 +1,0 @@
-<div id="toc" class="toc-article<%= item && item.encrypt ? ' toc-encrypted' : '' %>"<%= item && item.encrypt ? ' hidden' : '' %>>
-    <div class="toc-heading">
-        <span>Contents</span>
-    </div>
-    <div>
-    <%- toc(item.encrypt ? item.origin : item.content, {list_number: false}) %>
-    </div>
-</div>
