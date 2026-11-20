@@ -33,7 +33,7 @@ const { post, dateFormat = "MMM D, YYYY" } = Astro.props;
   }
   .post-row-main > a {
     color: var(--foreground);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration-line: underline;
     text-decoration-color: var(--border-strong);
     text-underline-offset: 3px;
@@ -41,6 +41,19 @@ const { post, dateFormat = "MMM D, YYYY" } = Astro.props;
   }
   .post-row-main > a:hover {
     text-decoration-color: var(--foreground);
+  }
+  /* Pointing at an entry lights it: the title's underline and its date */
+  time {
+    color: var(--muted-foreground);
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .post-row:hover .post-row-main > a {
+      text-decoration-color: var(--foreground);
+    }
+    .post-row:hover time {
+      color: var(--body);
+    }
   }
   .post-row-main :global(.tag-pills) {
     margin-top: 0.35rem;

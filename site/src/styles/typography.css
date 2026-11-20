@@ -6,7 +6,7 @@
     /* prose colors unstyled children (figure controls, bare divs) with its own
        slate body gray, which is near-invisible on the dark surface. Body copy
        is the site gray; white is kept for headings, bold and links. */
-    @apply prose text-muted-foreground;
+    @apply prose text-body;
 
     /* Typography plugin weights are hardcoded numbers; keep them one step
        above body text, matching the +100 shift in theme.css. */
@@ -44,8 +44,10 @@
     p,
     ol,
     ul,
-    figcaption,
     table {
+      @apply text-body;
+    }
+    figcaption {
       @apply text-muted-foreground;
     }
 

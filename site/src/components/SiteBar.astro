@@ -52,7 +52,7 @@ const sites = [
     padding: 1.25rem 1rem 0;
     color: var(--muted-foreground);
     font-size: var(--type-size);
-    font-weight: 550;
+    font-weight: 450;
     line-height: 20px;
   }
   /* On the family frame: same height and edges as every family site,
@@ -85,6 +85,11 @@ const sites = [
   .site-bar .site-bar-here,
   .site-bar a[aria-current="page"] {
     color: var(--foreground);
+  }
+  /* The site you are on, in bold white */
+  .site-bar .site-bar-here,
+  .site-bar a[aria-current="page"] {
+    font-weight: 700;
   }
   /* A 44px-tall target on touch screens without moving the text, as on
      every family site */

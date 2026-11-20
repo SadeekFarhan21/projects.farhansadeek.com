@@ -65,7 +65,7 @@ const nav = [
   .sidebar-label {
     margin-bottom: 0.5rem;
     font-size: var(--type-size);
-    font-weight: 550;
+    font-weight: 450;
     color: var(--shell-muted);
     opacity: 0.75;
   }
@@ -79,5 +79,9 @@ const nav = [
   .sidebar a.active,
   .sidebar a:hover {
     color: var(--shell-ink);
+  }
+  /* The page you are on, in bold white */
+  .sidebar a.active {
+    font-weight: 700;
   }
 </style>
