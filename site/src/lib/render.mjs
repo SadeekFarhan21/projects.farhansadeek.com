@@ -13,7 +13,9 @@
 import MarkdownIt from "markdown-it";
 import texmath from "markdown-it-texmath";
 import temml from "temml";
-import { highlight, slugize, isExternalLink } from "hexo-util";
+// hexo-util is CommonJS: take its default export, then the functions
+import hexoUtil from "hexo-util";
+const { highlight, slugize, isExternalLink } = hexoUtil;
 
 export const SITE_URL = "https://projects.farhansadeek.com";
 
