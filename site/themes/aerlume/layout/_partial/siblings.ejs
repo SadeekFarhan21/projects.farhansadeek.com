@@ -9,13 +9,13 @@
 ]; %>
 <nav class="siblings" aria-label="Farhan Sadeek's sites">
     <p class="siblings-crumb">
-        <a href="https://www.farhansadeek.com">farhan sadeek</a>
+        <a href="https://www.farhansadeek.com" target="_blank" rel="noopener">farhan sadeek</a>
         <span class="siblings-slash" aria-hidden="true">/</span>
         <a href="<%= url_for('/') %>" class="siblings-here"<% if (is_home()) { %> aria-current="page"<% } %>>projects</a>
     </p>
     <ul class="siblings-list">
         <% siblings.forEach(function(site){ %>
-        <li><a href="<%= site.href %>"<% if (site.current) { %> class="is-current" aria-current="true"<% } %>><%= site.label %></a></li>
+        <li><a href="<%= site.href %>"<% if (site.current) { %> class="is-current" aria-current="true"<% } else { %> target="_blank" rel="noopener"<% } %>><%= site.label %></a></li>
         <% }) %>
     </ul>
 </nav>
