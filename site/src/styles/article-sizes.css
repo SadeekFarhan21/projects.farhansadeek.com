@@ -1,0 +1,38 @@
+/* Articles read at the site's one text size per device, like every other
+   page: 14px on phones, 16px on computers (--type-size, global.css). The
+   typography plugin's prose is 16px everywhere and sets captions, tables
+   and code smaller; the figure and code styles hard-code 12-13.5px. Here
+   all of that reads at --type-size, and code and captions at weight 500,
+   the family's floor. Headings, figure titles and the charts' own SVG
+   labels keep their sizes. Unlayered and specific, so it wins over the
+   plugin's layer and the code block's html .post-content rules. */
+html body .app-prose {
+  font-size: var(--type-size);
+}
+html body .app-prose
+  :is(p, ul, ol, li, dl, dt, dd, blockquote, table, th, td, figcaption, small, summary, details, kbd, code, pre,
+    .fig-subtitle, .fig-source, .fig-legend, .fig-legend-item, .fig-controls, .fig-hint, .fig-data, .fig-foot):not(svg *) {
+  font-size: var(--type-size);
+}
+html body .app-prose figure.highlight :is(pre, pre *, td, .btn-copy, .btn-view-raw) {
+  font-size: var(--type-size);
+}
+html body .fig-tip {
+  font-size: var(--type-size);
+}
+html body .app-prose :is(pre, pre *, figcaption, figure.highlight td) {
+  font-weight: 500;
+}
+/* A figure's notes (post.css sets them with .post-content .fig ...) and a
+   code block's language label (code.css) */
+html body .app-prose .fig :is(.fig-source, .fig-hint, figcaption) {
+  font-size: var(--type-size);
+}
+html body .app-prose figure.highlight .code-lang {
+  font-size: var(--type-size);
+}
+/* A figure's title stays a step above its subtitle and notes, as a section's
+   name does over its list */
+html body .app-prose .fig .fig-title {
+  font-size: calc(var(--type-size) + 2px);
+}
