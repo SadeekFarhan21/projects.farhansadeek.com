@@ -115,4 +115,9 @@ const sites = [
       display: none;
     }
   }
+  /* Another site under the pointer lights up in the accent; this one stays
+     white */
+  .site-bar a:not([aria-current="page"]):hover {
+    color: var(--accent);
+  }
 </style>
