@@ -64,6 +64,15 @@ titlecase: false
 external_link:
   enable: true
   field: site
+  # The other farhansadeek.com sites open in the same tab, like the site bar
+  exclude:
+    - farhansadeek.com
+    - www.farhansadeek.com
+    - writing.farhansadeek.com
+    - academic.farhansadeek.com
+    - notes.farhansadeek.com
+    - photos.farhansadeek.com
+    - research.farhansadeek.com
 render_drafts: false
 post_asset_folder: false
 future: true
