@@ -1714,3 +1714,11 @@ html .post-container h1 {
     color: var(--text);
   }
 }
+
+/* In-page links (the left column, contents lists) glide instead of jumping,
+   unless the reader has asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
