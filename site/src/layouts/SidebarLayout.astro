@@ -1,0 +1,76 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Sidebar from "@/components/Sidebar.astro";
+import SiteBar from "@/components/SiteBar.astro";
+
+// Copied from writing.farhansadeek.com. Computers: the pages column beside
+// the page. Phones: the bar's two dials (site-wheel.js) carry the navigation.
+
+type Props = {
+  title?: string;
+  tabTitle?: string;
+  description?: string;
+  noindex?: boolean;
+  article?: { published: Date; modified?: Date };
+};
+
+const props = Astro.props;
+---
+
+<Layout {...props}>
+  <Fragment slot="head"><slot name="head" /></Fragment>
+  <a
+    id="skip-to-content"
+    href="#main-content"
+    class="bg-background text-foreground absolute start-4 -top-full z-50 px-3 py-2 focus:top-4"
+  >
+    Skip to content
+  </a>
+  <SiteBar />
+  <div class="shell">
+    <Sidebar />
+    <div class="shell-main">
+      <slot />
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* The family's side padding, but sized to this site's own composition
+     rather than the homepage's 1440px: the 9rem sidebar, the 4rem gap and
+     the 52.5rem text column, centred as one block. The sidebar starts at its
+     left edge, under the bar's crumb (SiteBar.astro uses the same frame), and
+     SectionNav.astro positions itself from it */
+  .shell {
+    --shell-ink: var(--foreground);
+    --shell-muted: var(--muted-foreground);
+
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    /* The frame every family subsite shares: 144px column, 40px gap, 840px
+       text, 28px sides */
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .shell-main {
+    flex: 1;
+    min-width: 0;
+  }
+  @media (min-width: 768px) {
+    .shell {
+      padding: 40px 28px 5rem;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Desktop: pages built for the centered column sit flush in the shell. */
+  @media (min-width: 768px) {
+    .shell-main .app-layout {
+      max-width: 52.5rem;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+</style>

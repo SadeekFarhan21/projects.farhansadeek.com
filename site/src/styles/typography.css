@@ -1,0 +1,312 @@
+@plugin "@tailwindcss/typography";
+
+@layer base {
+  /* ===== Override default Tailwind Typography styles ===== */
+  .app-prose {
+    /* prose colors unstyled children (figure controls, bare divs) with its own
+       slate body gray, which is near-invisible on the dark surface. Body copy
+       is the site gray; white is kept for headings, bold and links. */
+    @apply prose text-muted-foreground;
+
+    /* Typography plugin weights are hardcoded numbers; keep them one step
+       above body text, matching the +100 shift in theme.css. */
+    blockquote,
+    kbd {
+      font-weight: 600;
+    }
+    /* Links stay at body weight, as on the college notes site: white and the
+       underline carry the emphasis, not weight. */
+    a {
+      font-weight: inherit;
+    }
+    strong,
+    th,
+    dt,
+    h4,
+    code {
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    th {
+      @apply text-foreground mb-3;
+    }
+
+    /* Memo subsections: a quiet label above its paragraph, a step below the
+       section rules and clearly not body text. */
+    h3 {
+      @apply mt-8 mb-2 text-base leading-snug font-[600] tracking-tight;
+    }
+
+    p,
+    ol,
+    ul,
+    figcaption,
+    table {
+      @apply text-muted-foreground;
+    }
+
+    strong,
+    code {
+      @apply text-foreground;
+    }
+
+    /* Section headings in sentence case, at farhansadeek.com's one heading
+       weight (its name is 600), a little tighter than the text. */
+    h2 {
+      @apply text-foreground text-xl font-[600] tracking-[-0.015em] sm:text-[22px];
+    }
+
+    a {
+      @apply link wrap-break-word focus-visible:no-underline;
+    }
+
+    ul {
+      @apply overflow-x-clip;
+    }
+
+    li {
+      @apply marker:text-border-strong;
+    }
+
+    hr {
+      @apply border-border;
+    }
+
+    img {
+      @apply border-border mx-auto h-auto w-full border;
+    }
+
+    img[role="button"] {
+      @apply cursor-zoom-in;
+
+      &:focus-visible {
+        @apply outline-2 outline-offset-2 outline-dashed;
+      }
+    }
+
+    /* Captions keep full muted-gray contrast (4.7:1); an opacity fade took
+       them below AA. */
+    figcaption {
+      @apply text-muted-foreground;
+    }
+
+    table {
+      th,
+      td {
+        @apply border-border border p-2;
+      }
+
+      th {
+        @apply py-1.5;
+      }
+
+      /* The plugin's own row rules are a light gray: the family's line color */
+      thead,
+      tbody tr {
+        border-color: var(--border);
+      }
+
+      /* Label/value fact tables have no headings, and Markdown still emits an
+         empty header row for them. Drop the blank band it leaves behind. */
+      thead tr:not(:has(th:not(:empty))) {
+        @apply hidden;
+      }
+
+      th[align="center"],
+      td[align="center"] {
+        text-align: center;
+      }
+
+      th[align="right"],
+      td[align="right"] {
+        text-align: right;
+      }
+
+      th[align="left"],
+      td[align="left"] {
+        text-align: left;
+      }
+    }
+
+    code {
+      @apply bg-muted/75 text-foreground rounded p-1 wrap-break-word before:content-none after:content-none;
+    }
+
+    .astro-code code {
+      @apply flex-[1_0_100%] bg-inherit p-0;
+    }
+
+    blockquote {
+      @apply border-s-border-strong wrap-break-word;
+    }
+
+    details:not(.callout):not(.collapsible-section) {
+      @apply text-foreground inline-block cursor-pointer select-none [&_p]:hidden [&_ul]:my-0!;
+    }
+
+    details.collapsible-section {
+      @apply bg-muted/25 border-border block cursor-auto rounded-md border select-auto;
+      border-inline-start: 4px solid var(--color-accent);
+      margin-block: 0.75rem 1rem;
+      padding: 0.75rem 1rem;
+
+      & > summary {
+        @apply cursor-pointer font-semibold;
+      }
+
+      &[open] > summary {
+        @apply border-border mb-4 border-b pb-3;
+      }
+
+      & > :last-child {
+        @apply mb-0;
+      }
+    }
+
+    summary {
+      @apply focus-visible:outline-accent focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-dashed;
+    }
+
+    .katex-display {
+      @apply overflow-x-auto overflow-y-hidden py-1;
+    }
+
+    pre {
+      @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
+    }
+  }
+
+  /* ===== Code Blocks & Syntax Highlighting ===== */
+  .astro-code {
+    @apply flex border-0 outline-none;
+    background-color: #0d1117 !important;
+    border: 0 !important;
+    color: #e6edf3;
+
+    code {
+      color: inherit;
+    }
+  }
+
+  /* Styles for Shiki transformers */
+  /* https://shiki.style/packages/transformers */
+  .astro-code {
+    .line.diff.add {
+      @apply relative inline-block w-full bg-green-400/20 before:absolute before:-left-3 before:text-green-500 before:content-['+'];
+    }
+    .line.diff.remove {
+      @apply relative inline-block w-full bg-red-500/20 before:absolute before:-left-3 before:text-red-500 before:content-['-'];
+    }
+    .line.highlighted {
+      @apply inline-block w-full bg-slate-400/20;
+    }
+    .highlighted-word {
+      @apply border-border rounded-sm border px-0.5 py-px;
+    }
+  }
+}
+
+/* Figures rendered by src/scripts/figures.ts */
+@layer components {
+  .fig {
+    @apply border-border my-8 rounded-lg border p-4;
+  }
+  .fig svg {
+    @apply block h-auto w-full;
+  }
+  /* Phones: keep chart text readable by holding a minimum width and
+     scrolling sideways (see figSvg in src/scripts/figure-kit.ts). */
+  .fig-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .fig-scroll:focus-visible {
+    @apply outline-accent rounded-sm outline-2 outline-offset-2 outline-dashed;
+  }
+  .fig-scroll > svg {
+    min-width: 600px;
+  }
+  .fig-scroll-more {
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  .fig figcaption {
+    @apply text-muted-foreground mt-3 text-sm leading-relaxed;
+  }
+  .fig .fig-axis {
+    fill: var(--muted-foreground);
+    font-size: 10px;
+  }
+  .fig .fig-label {
+    fill: var(--foreground);
+    font-size: 11px;
+  }
+  .fig .fig-controls {
+    @apply mb-3 flex items-center gap-3 text-sm;
+  }
+  .fig .fig-controls input[type="range"] {
+    @apply accent-accent max-w-64 flex-1;
+  }
+  .fig-tip {
+    @apply border-border-strong bg-background text-foreground pointer-events-none fixed z-50 max-w-xs rounded-md border px-2.5 py-1.5 text-xs leading-snug opacity-0 shadow-md transition-opacity motion-reduce:transition-none;
+  }
+  .fig-tip-muted {
+    @apply text-muted-foreground;
+  }
+
+  /* Venture-memo figures (src/scripts/venture-figures.ts): a titled card with
+     the chart, a legend, the caption and a provenance line. */
+  .fig-head {
+    @apply mb-3;
+  }
+  .fig-title {
+    @apply text-foreground text-sm leading-snug font-semibold;
+  }
+  .fig-subtitle {
+    @apply text-muted-foreground mt-0.5 text-xs leading-snug;
+  }
+  .fig-legend {
+    @apply text-muted-foreground mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs;
+  }
+  .fig-legend-item {
+    @apply inline-flex items-center gap-1.5;
+  }
+  .fig-swatch {
+    @apply inline-block size-2.5 rounded-xs border border-transparent;
+  }
+  .fig-source {
+    @apply text-muted-foreground mt-1.5 mb-0 text-xs leading-relaxed;
+  }
+  .fig-source::before {
+    content: "Source: ";
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .table-scroll:focus-visible {
+    @apply outline-accent rounded-sm outline-2 outline-offset-2 outline-dashed;
+  }
+  /* Keyboard- and screen-reader-reachable values under each chart. */
+  .fig-data {
+    @apply text-muted-foreground mt-2 text-xs;
+  }
+  .fig-data summary {
+    @apply hover:text-foreground w-fit cursor-pointer rounded-sm;
+  }
+  .fig-data summary:focus-visible {
+    @apply outline-accent outline-2 outline-offset-2 outline-dashed;
+  }
+  .app-prose .fig-data ul {
+    @apply my-2 ps-4 text-xs;
+  }
+  .app-prose .fig-data li {
+    @apply my-0.5;
+  }
+  .fig .fig-value {
+    @apply text-muted-foreground tabular-nums;
+  }
+}

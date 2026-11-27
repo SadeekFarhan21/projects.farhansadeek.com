@@ -1,0 +1,99 @@
+/* The page styles writing.farhansadeek.com uses (its src/styles/global.css),
+   so the two sites share one frame, palette, type size and link style. The
+   post body adds post.css, code.css, temml.css and figures.css. */
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+
+@layer base {
+  /* One text size per device, as on the notes site: everything on a page
+     reads at this size (titles are the exceptions). Phones get 14px;
+     computers 16px. */
+  :root {
+    --type-size: 14px;
+  }
+  @media (min-width: 640px) {
+    :root {
+      --type-size: 16px;
+    }
+  }
+  body {
+    font-size: var(--type-size);
+  }
+
+  /* Body text at 550, matching farhansadeek.com */
+  body {
+    font-weight: 550;
+  }
+
+  * {
+    @apply border-border outline-accent/75;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+  /* One focus ring for every control, as on farhansadeek.com */
+  a,
+  button,
+  #main-content {
+    border-radius: 4px;
+    outline-color: var(--muted-foreground);
+    @apply outline-offset-4 focus-visible:outline-1 focus-visible:outline-solid;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* The page's one text size, for markup that sets its size in classes */
+@utility text-type {
+  font-size: var(--type-size);
+}
+
+@utility max-w-app {
+  @apply max-w-[52.5rem];
+}
+
+@utility app-layout {
+  @apply max-w-app mx-auto w-full px-4;
+}
+
+/* Inline links, as on the college notes site: white text on a dark hairline
+   underline that turns white on hover. */
+@utility link {
+  @apply text-foreground decoration-border-strong hover:decoration-foreground underline underline-offset-[3px] transition-colors;
+}
+
+:target {
+  scroll-margin-block: 1rem;
+}
+
+/* The shared hover card (www.farhansadeek.com/link-preview.js) asks for
+   'Quicksand' by name; Astro's font API registers it under its own family
+   name, so point the card at it */
+html .link-preview {
+  font-family: var(--font-app), system-ui, sans-serif;
+}
+
+/* In-page links (the contents list, citations) glide instead of jumping,
+   unless the reader has asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Phones: the same 20px side margin on every family subsite */
+@media (max-width: 639px) {
+  .app-layout,
+  .site-bar {
+    padding-inline: 20px !important;
+  }
+}
+
+/* Nothing makes the page itself scroll sideways; clip (not hidden) keeps
+   position: sticky working */
+html,
+body {
+  overflow-x: clip;
+}

@@ -1,0 +1,83 @@
+---
+import config from "@/config";
+
+// This site's own pages, in a column left of the text on computers.
+// Copied from writing.farhansadeek.com; phones get these pages as the bar's
+// second dial (site-wheel.js reads [data-site-pages]).
+
+const section = Astro.url.pathname.split("/").filter(Boolean)[0] ?? "";
+
+const nav = [
+  { label: "Home", href: "/", path: "" },
+  { label: "Tags", href: "/tags/", path: "tags" },
+  { label: "Archives", href: "/archive/", path: "archive" },
+  { label: "Search", href: "/search/", path: "search" },
+  { label: "Code", href: config.codeUrl, path: null, newTab: true },
+].map(item => ({ ...item, active: item.path === section }));
+
+// The other sites live in the bar at the top of every page (SiteBar.astro);
+// contact links live on farhansadeek.com.
+---
+
+<aside class="sidebar">
+  <nav aria-label="Navigation" data-site-pages>
+    <h2 class="sidebar-label">pages</h2>
+    <ul>
+      {
+        nav.map(({ label, href, active, newTab }) => (
+          <li>
+            <a
+              href={href}
+              class:list={{ active }}
+              aria-current={active ? "page" : undefined}
+              target={newTab ? "_blank" : undefined}
+              rel={newTab ? "noopener" : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</aside>
+
+<style>
+  .sidebar {
+    flex: 0 0 9rem;
+    align-self: flex-start;
+    /* The label sits level with the top of the page's first line, as on
+       every family subsite */
+    padding-top: 0;
+    font-size: var(--type-size);
+    line-height: 1.6;
+  }
+  /* Phones use the regular Header. */
+  @media (max-width: 767px) {
+    .sidebar {
+      display: none;
+    }
+  }
+  .sidebar nav + nav {
+    margin-top: 2rem;
+  }
+  /* Quiet lowercase labels, like the homepage's "contributions" */
+  .sidebar-label {
+    margin-bottom: 0.5rem;
+    font-size: var(--type-size);
+    font-weight: 550;
+    color: var(--shell-muted);
+    opacity: 0.75;
+  }
+  .sidebar li + li {
+    margin-top: 0.25rem;
+  }
+  .sidebar a {
+    color: var(--shell-muted);
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sidebar a.active,
+  .sidebar a:hover {
+    color: var(--shell-ink);
+  }
+</style>
