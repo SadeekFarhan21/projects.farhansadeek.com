@@ -2,7 +2,9 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
-import { slugize } from "hexo-util";
+// hexo-util is CommonJS: take its default export, then the function
+import hexoUtil from "hexo-util";
+const { slugize } = hexoUtil;
 import config from "@/config";
 
 dayjs.extend(utc);
