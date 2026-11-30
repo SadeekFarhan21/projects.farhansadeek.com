@@ -1,0 +1,16 @@
+---
+import PostListPage from "@/components/PostListPage.astro";
+import { getPosts, tagsOf } from "@/utils/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return tagsOf(posts).map(tag => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+const { tag } = Astro.props;
+---
+
+<PostListPage
+  title={`Tag: ${tag.name}`}
+  intro={`Write-ups tagged #${tag.name}.`}
+  groups={[{ name: `#${tag.name}`, id: tag.slug, posts: tag.posts }]}
+/>

@@ -1,0 +1,264 @@
+/* The post body. Running text uses writing.farhansadeek.com's prose
+   (typography.css, .app-prose); these rules add the blocks only projects
+   posts have: framed code (code.css), display math (Temml, temml.css),
+   tables in a scroll box, collapsible sections, Excalidraw diagrams and D3
+   charts (figures.css), citations and the References list. Ported from the
+   Hexo theme's site.css. */
+
+:root {
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --underline: #404040;
+  --surface: #141414;
+  --line: #262626;
+  --prose: var(--muted);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Post blocks (code, tables, charts, diagrams, display math, details):
+     one frame and one vertical rhythm */
+  --block-gap: 1.5rem;
+  --block-radius: 8px;
+  --block-border: var(--line);
+  --block-pad: 16px;
+}
+
+.post-content code,
+.post-content kbd,
+.post-content samp,
+.post-content pre,
+.post-content pre *,
+.post-content .highlight,
+.post-content .highlight * {
+  font-family: var(--font-mono);
+}
+
+/* ---------------------------------------------------------------- math */
+/* Temml renders LaTeX to MathML at build time. markdown-it-texmath wraps
+   inline math in <eq> and display math in <section><eqn>. Math takes the
+   text color; Temml marks unknown commands in red (#b22222). Inline math sits
+   on the text baseline: 1.1em matches Latin Modern's x-height to
+   Quicksand's. Display math scrolls sideways on narrow screens. */
+.post-content math {
+  color: inherit;
+}
+.post-content math * {
+  font-family: inherit;
+}
+.post-content eq {
+  display: inline;
+  font-size: 1.1em;
+  line-height: 1;
+}
+.post-content eq > math > mrow {
+  padding: 0;
+}
+@media screen and (max-width: 480px) {
+  .post-content eq > math {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+  .post-content eq > math mover {
+    overflow-x: clip;
+    overflow-clip-margin: 0.1em;
+  }
+}
+.post-content section:has(> eqn) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: var(--block-gap) 0;
+  padding: calc(var(--block-pad) * 0.5) var(--block-pad);
+  border: 1px solid var(--block-border);
+  border-radius: var(--block-radius);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.post-content eqn {
+  display: block;
+  font-size: 1.15em;
+  padding: 0.25rem 0;
+}
+.post-content eqn > math.tml-display {
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------- blocks */
+/* Right under a heading, blocks, paragraphs and lists all sit 1rem down */
+.post-content :is(h2, h3, h4) + :is(figure, pre, .table-wrap, section, details, p, ul, ol, blockquote) {
+  margin-top: 1rem;
+}
+
+/* Tables: each sits in a focusable, labelled .table-wrap that holds the
+   frame and scrolls a wide table. Header cells align with their column. */
+.post-content .table-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  margin: var(--block-gap) 0;
+  overflow-x: auto;
+  border: 1px solid var(--block-border);
+  border-radius: var(--block-radius);
+}
+.post-content .table-wrap:focus-visible {
+  outline: 1px solid var(--muted);
+  outline-offset: 4px;
+}
+.post-content .table-wrap > table {
+  display: table;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.post-content .table-wrap :is(th, td) {
+  padding: 0.5rem var(--block-pad);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  font-weight: 550;
+}
+.post-content .table-wrap td {
+  vertical-align: top;
+}
+.post-content .table-wrap th {
+  border-bottom-color: var(--underline);
+  background-color: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+.post-content .table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+.post-content .table-wrap tbody tr:nth-child(even) td {
+  background-color: #0f0f0f;
+}
+.post-content .table-wrap tbody tr:hover td {
+  background-color: var(--surface);
+}
+
+/* Collapsible sections share the block frame; blocks inside still span the
+   text column exactly, reaching out over the frame's padding */
+.post-content details {
+  box-sizing: border-box;
+  width: 100%;
+  margin: var(--block-gap) 0;
+  padding: calc(var(--block-pad) * 0.75) var(--block-pad);
+  border: 1px solid var(--block-border);
+  border-radius: var(--block-radius);
+  color: var(--prose);
+}
+.post-content details > summary {
+  cursor: pointer;
+  color: var(--text);
+}
+.post-content details[open] > summary {
+  margin-bottom: var(--block-pad);
+}
+.post-content details[open] {
+  padding-bottom: var(--block-pad);
+}
+.post-content details > :last-child {
+  margin-bottom: 0;
+}
+.post-content details > :is(figure, pre, .table-wrap, section, blockquote) {
+  width: calc(100% + 2 * (var(--block-pad) + 1px));
+  max-width: none;
+  margin-left: calc(-1 * (var(--block-pad) + 1px));
+  margin-right: calc(-1 * (var(--block-pad) + 1px));
+  border-radius: 0;
+}
+.post-content details[open] > :is(figure, pre, .table-wrap, section, blockquote):last-child {
+  margin-bottom: calc(-1 * (var(--block-pad) + 1px));
+  border-radius: 0 0 var(--block-radius) var(--block-radius);
+}
+
+.post-content blockquote {
+  margin: var(--block-gap) 0;
+  border-left: 2px solid var(--underline);
+  font-style: normal;
+}
+.post-content blockquote p {
+  color: var(--muted);
+}
+.post-content blockquote p::before,
+.post-content blockquote p::after {
+  content: none;
+}
+.post-content img:not(.excal img) {
+  border-radius: var(--block-radius);
+}
+
+/* Chart text inside post text (sizes in figures.css) */
+.post-content .fig figcaption {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.6;
+  text-align: left;
+}
+.post-content .fig .fig-source,
+.post-content .fig .fig-hint {
+  color: var(--muted-foreground);
+}
+.post-content .fig .fig-source {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.post-content .fig .fig-hint {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.post-content .fig :is(p, ul, li, table) {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ citations */
+/* [3] inline on the baseline at the size of the text around it, muted until
+   hovered, never underlined: the brackets already mark it */
+.post-content a.cite {
+  font-size: inherit;
+  vertical-align: baseline;
+  white-space: nowrap;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.post-content a.cite:is(:hover, :focus-visible) {
+  color: var(--text);
+}
+
+/* ---------------------------------------------------------------- lists */
+/* Lists hang: the marker sits in a gutter at the column's left edge and
+   every line of an item starts at the same x. References are the exception:
+   their numbers sit flush with the text column. */
+.post-content :is(ul, ol) {
+  padding-left: 1.75em;
+}
+.post-content :is(ul, ol) > li {
+  padding-left: 0;
+}
+.post-content :is(ul, ol) > li::marker {
+  font-variant-numeric: tabular-nums;
+}
+.post-content ol.references {
+  padding-left: 0;
+}
+.post-content ol.references > li {
+  list-style-position: inside;
+}
+.post-content ol.references > li::marker {
+  color: var(--muted);
+  font-weight: 550;
+}
+
+/* Every in-page target lands a little below the top edge */
+.post-content :is(h2, h3, h4, [id]) {
+  scroll-margin-top: 24px;
+}

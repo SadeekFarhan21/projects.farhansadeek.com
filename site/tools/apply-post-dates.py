@@ -4,7 +4,7 @@
 A post is dated to when its project started: the first real commit, or, for a
 project that lived only locally before it was committed, the creation time of
 its earliest file. The manifest records the date and where it came from; this
-script writes it into source/_posts and source/_drafts, replacing any existing
+script writes it into src/content/posts and src/content/drafts, replacing any existing
 `date:` line or adding one after `title:`. Safe to run repeatedly.
 """
 import json
@@ -18,8 +18,8 @@ DATES = json.loads((SITE / "tools" / "post-dates.json").read_text())
 
 def main() -> int:
     changed, missing = 0, []
-    for folder in ("_posts", "_drafts"):
-        for post in sorted((SITE / "source" / folder).glob("*.md")):
+    for folder in ("posts", "drafts"):
+        for post in sorted((SITE / "src" / "content" / folder).glob("*.md")):
             entry = DATES.get(post.stem)
             if not entry:
                 missing.append(f"{folder}/{post.name}")

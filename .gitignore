@@ -30,13 +30,11 @@ wandb/
 .vercel
 .env*
 
-# Hexo site build output and generated files
-site/public/
-site/db.json
-site/source/js/figures.js
-# ...except the projects site's chart data, which is small and must ship
-!site/source/data/
-!site/source/data/**
+# Astro site: the chart bundle is built from site/figures by `pnpm figures`
+site/public/js/figures.js
+# ...and the projects site's chart data, which is small and must ship
+!site/public/data/
+!site/public/data/**
 
 # Screenshots written by the Playwright MCP browser tool
 .playwright-mcp/

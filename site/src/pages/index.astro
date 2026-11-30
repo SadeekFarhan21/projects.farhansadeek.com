@@ -1,0 +1,30 @@
+---
+import SidebarLayout from "@/layouts/SidebarLayout.astro";
+import PostRow from "@/components/PostRow.astro";
+import Pager from "@/components/Pager.astro";
+import { getPosts } from "@/utils/posts";
+import "@/styles/page.css";
+
+const posts = await getPosts();
+---
+
+<SidebarLayout>
+  <main id="main-content" class="page home">
+    <h1 class="sr-only">Farhan Sadeek · Projects</h1>
+    <p class="page-intro">
+      I like building with large language models, robots and computer chips.
+      These are write-ups of those projects: what I wanted to build, how it
+      works, what broke, and what the measurements say.
+    </p>
+
+    <section aria-labelledby="posts-heading" data-post-list=".post-row">
+      <div class="page-label">
+        <h2 id="posts-heading">write-ups</h2>
+      </div>
+      <ol class="page-list">
+        {posts.map(post => <PostRow post={post} />)}
+      </ol>
+    </section>
+    <Pager />
+  </main>
+</SidebarLayout>
