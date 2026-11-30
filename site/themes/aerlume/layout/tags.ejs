@@ -1,9 +1,10 @@
 <% page.comments = false %>
 
+<%# Like the home page: the left column names the page, so the title is for
+    screen readers and the count is the intro line %>
 <header class="tag-page-header">
-    <p class="tag-page-eyebrow">Browse by topic</p>
-    <h1>Tags</h1>
-    <p class="tag-page-description"><%= site.tags.length %> tags across every write-up.</p>
+    <h1 class="sr-only">Tags</h1>
+    <p class="home-lead"><%= site.tags.length %> tags across every write-up.</p>
 </header>
 
 <nav id='tag_cloud' class="tags" aria-label="Tag index">
