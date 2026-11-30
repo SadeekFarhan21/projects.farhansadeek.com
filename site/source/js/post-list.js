@@ -7,6 +7,7 @@
  * on other pages is hidden with them.
  * The page is kept in the URL (#page-2) so Back and shared links work, and
  * the size is recomputed on resize, keeping the first visible post in view.
+ * Phones get no pages: every post in one list to scroll through.
  * Without JavaScript every post is visible.
  */
 (function () {
@@ -22,6 +23,7 @@
   var status = nav.querySelector('.post-list-status')
 
   var MIN = 3
+  var phone = window.matchMedia('(max-width: 680px)')
   var size = MIN
   var page = 1
 
@@ -41,6 +43,7 @@
   }
 
   function measure() {
+    if (phone.matches) return items.length
     var best = MIN
     for (var k = MIN; k <= items.length; k++) {
       if (!fits(k)) break
