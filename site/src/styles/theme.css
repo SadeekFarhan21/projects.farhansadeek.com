@@ -29,9 +29,9 @@
 
 /* farhansadeek.com's palette, so every site in the family reads as one.
    Dark only, black and white in three steps: white for names and titles
-   (#fafafa), a light grey for the words you read (#c2c2c2, 11:1 on
+   (#fafafa), a light grey for the words you read (#d4d4d4, 13:1 on
    #0a0a0a), a dim grey for details such as dates, tags and labels
-   (#8a8a8a, 5.7:1). Faint rules between entries, a brighter rule under a
+   (#a3a3a3, 7.8:1). Faint rules between entries, a brighter rule under a
    section's name and link underlines (#3a3a3a). No hue accent. */
 :root,
 [data-theme="dark"] {
@@ -41,8 +41,8 @@
   --accent: #fafafa;
   --accent-foreground: #0a0a0a;
   --muted: #141414;
-  --body: #c2c2c2;
-  --muted-foreground: #8a8a8a;
+  --body: #d4d4d4;
+  --muted-foreground: #a3a3a3;
   --border: #1f1f1f;
   /* Table rules and link underlines need more weight than hairlines do. */
   --border-strong: #3a3a3a;
