@@ -1,0 +1,7 @@
+# The sample submission caps each task at 1 minute and 10 tool calls, which is a smoke test,
+# not a working agent. These are the budgets we measure the baseline at.
+evaluation:
+  timeout_seconds: 300
+  max_tool_calls: 60
+  max_time_minutes: 10
+  max_turns: 100
