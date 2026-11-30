@@ -2,6 +2,9 @@
 layout: layout
 ---
 
+<div class="home-hero">
+    <h1 class="home-title"><%= config.title %></h1>
+</div>
 <section class="post-preview-container" aria-labelledby="posts-heading" data-post-list>
     <h2 class="sr-only" id="posts-heading">Posts<% if (page.current > 1) { %>, Page <%= page.current %> of <%= page.total %><% } %></h2>
     <% page.posts.each(function(post){ %>
