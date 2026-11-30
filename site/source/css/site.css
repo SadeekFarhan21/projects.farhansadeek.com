@@ -1506,11 +1506,11 @@ html .notfound .notfound-desc {
    the menu column's left edge and the page's right edge. */
 @media screen and (min-width: 1181px) {
   body {
-    --frame: calc(72px + 24px + 840px);
-    --frame-gutter: 40px;
+    --frame: calc(144px + 40px + 840px);
+    --frame-gutter: 28px;
   }
   body:has(.index-container > .index-right) {
-    --frame: calc(72px + 24px + 840px + 24px + 220px);
+    --frame: calc(144px + 40px + 840px + 24px + 220px);
   }
   body:not(:has(.index-container > .index-left)) {
     --frame: 840px;
@@ -1606,7 +1606,7 @@ html .post-container h1 {
     top: 24px;
     width: auto;
     margin: 0;
-    padding: 6px 0 0;
+    padding: 0;
     align-items: flex-start;
     text-align: left;
     background: none;
@@ -1640,7 +1640,8 @@ html .post-container h1 {
     padding: 0;
     background: none;
   }
-  html .nav .contents ul li + li {
+  html .nav .contents ul li + li,
+  html .nav.is-expanded .contents ul li + li {
     margin-top: 4px;
   }
   html .nav .contents ul li a,
@@ -1790,4 +1791,50 @@ html .tag-page-header {
   html.site-wheel-on body {
     padding-top: 0;
   }
+}
+
+/* -------------------------------------------------- the shared frame */
+/* Every family subsite: a 144px column, a 40px gap and the 840px text,
+   28px sides, the intro 40px under the bar, a section label 48px under the
+   intro (14px, a line beneath it), rows with 20px of padding. */
+@media screen and (min-width: 1181px) {
+  body {
+    --frame: calc(144px + 40px + 840px);
+    --frame-gutter: 28px;
+  }
+  body:has(.index-container > .index-right) {
+    --frame: calc(144px + 40px + 840px + 24px + 220px);
+  }
+  html .index-container {
+    column-gap: 40px;
+  }
+}
+@media screen and (min-width: 681px) {
+  html .index-container .index-left,
+  html .index-container .index-left.is-expanded {
+    flex: 0 0 144px;
+    width: 144px;
+  }
+}
+html .home-hero {
+  margin: 0;
+}
+html .home-lead {
+  max-width: none;
+}
+html .home-label {
+  margin: 48px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+html .post-preview-container {
+  border-top: 0;
+}
+html .post-preview {
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
