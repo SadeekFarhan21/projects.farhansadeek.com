@@ -6,6 +6,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-body: var(--body);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --font-app: var(--font-quicksand);
@@ -27,18 +28,22 @@
 }
 
 /* farhansadeek.com's palette, so every site in the family reads as one.
-   Dark only: body copy #a3a3a3 (8.3:1 on #0a0a0a), emphasis #f5f5f5,
-   hairlines #262626 and link underlines #404040. No hue accent. */
+   Dark only, black and white in three steps: white for names and titles
+   (#fafafa), a light grey for the words you read (#c2c2c2, 11:1 on
+   #0a0a0a), a dim grey for details such as dates, tags and labels
+   (#8a8a8a, 5.7:1). Faint rules between entries, a brighter rule under a
+   section's name and link underlines (#3a3a3a). No hue accent. */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
   --background: #0a0a0a;
-  --foreground: #f5f5f5;
-  --accent: #f5f5f5;
+  --foreground: #fafafa;
+  --accent: #fafafa;
   --accent-foreground: #0a0a0a;
   --muted: #141414;
-  --muted-foreground: #a3a3a3;
-  --border: #262626;
+  --body: #c2c2c2;
+  --muted-foreground: #8a8a8a;
+  --border: #1f1f1f;
   /* Table rules and link underlines need more weight than hairlines do. */
-  --border-strong: #404040;
+  --border-strong: #3a3a3a;
 }

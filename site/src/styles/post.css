@@ -122,7 +122,7 @@
   border: 0;
   border-bottom: 1px solid var(--line);
   text-align: start;
-  font-weight: 550;
+  font-weight: 450;
 }
 .post-content .table-wrap td {
   vertical-align: top;
@@ -199,7 +199,7 @@
 .post-content .fig figcaption {
   color: var(--muted-foreground);
   font-size: 0.875rem;
-  font-weight: 550;
+  font-weight: 450;
   line-height: 1.6;
   text-align: left;
 }
@@ -255,7 +255,7 @@
 }
 .post-content ol.references > li::marker {
   color: var(--muted);
-  font-weight: 550;
+  font-weight: 450;
 }
 
 /* Every in-page target lands a little below the top edge */
