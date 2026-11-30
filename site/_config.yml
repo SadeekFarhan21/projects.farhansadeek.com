@@ -2,12 +2,12 @@
 # see themes/aerlume/UPSTREAM_COMMIT); theme-level settings live in _config.aerlume.yml.
 
 # Site
-title: "Farhan's Projects"
+title: "Farhan Sadeek · Projects"
 subtitle: ''
 description: "Projects by Farhan Sadeek: storage engines, exchanges, trading research, compilers, kernels and ML systems, each built from scratch and written up with its measurements."
 keyword: "Farhan Sadeek,projects,systems,trading,machine learning"
-SEOTitle: "Farhan's Projects"
-share_title: "Farhan's Experiments That Often Failed"  # link previews (og:, twitter:)
+SEOTitle: "Farhan Sadeek · Projects"
+share_title: "Farhan Sadeek · Projects"  # link previews (og:, twitter:)
 author: Farhan Sadeek
 email: farhan@farhansadeek.com
 language: en
