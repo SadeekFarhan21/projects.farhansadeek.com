@@ -40,7 +40,8 @@ const { post, dateFormat = "MMM D, YYYY" } = Astro.props;
     transition: text-decoration-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
   }
   .post-row-main > a:hover {
-    text-decoration-color: var(--foreground);
+    color: var(--accent);
+    text-decoration-color: var(--accent);
   }
   /* Pointing at an entry lights it: the title's underline and its date */
   time {
@@ -49,7 +50,8 @@ const { post, dateFormat = "MMM D, YYYY" } = Astro.props;
   }
   @media (hover: hover) and (pointer: fine) {
     .post-row:hover .post-row-main > a {
-      text-decoration-color: var(--foreground);
+      color: var(--accent);
+      text-decoration-color: var(--accent);
     }
     .post-row:hover time {
       color: var(--body);
