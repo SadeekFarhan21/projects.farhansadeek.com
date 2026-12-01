@@ -54,7 +54,7 @@ const structuredData = article
 
     <title>{tab}</title>
 
-    <!-- Link previews: the farhansadeek.com card, shared by every site in the family -->
+    <!-- Link previews: this site's card, drawn by farhansadeek.com's scripts/og-image.mjs, one peak per site -->
     <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? "article" : "website"} />
@@ -72,13 +72,13 @@ const structuredData = article
         </>
       )
     }
-    <meta property="og:image" content="https://farhansadeek.com/og-image.jpg" />
+    <meta property="og:image" content="https://farhansadeek.com/og/projects.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Farhan Sadeek beside an ASCII render of Everest" />
+    <meta property="og:image:alt" content="Farhan's Projects beside an ASCII render of the Matterhorn" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://farhansadeek.com/og-image.jpg" />
+    <meta name="twitter:image" content="https://farhansadeek.com/og/projects.jpg" />
     <meta name="twitter:title" content={shareTitle} />
     <meta name="twitter:description" content={description} />
 
