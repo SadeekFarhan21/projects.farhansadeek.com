@@ -32,8 +32,8 @@
    (#fafafa), a light grey for the words you read (#d4d4d4, 13:1 on
    #0a0a0a), a dim grey for details such as dates, tags and labels
    (#a3a3a3, 7.8:1). Faint rules between entries, a brighter rule under a
-   section's name and link underlines (navy #2b4a8f), and one color: sky blue (#9cc3ff) for a link under the
-   pointer and focus, as on farhansadeek.com. */
+   section's name and link underlines (#3a3a3a). One color, sky blue (#9cc3ff), and only when the visitor acts:
+   a link under the pointer, focus, selected text, as on farhansadeek.com. */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
@@ -46,5 +46,5 @@
   --muted-foreground: #a3a3a3;
   --border: #1f1f1f;
   /* Table rules and link underlines need more weight than hairlines do. */
-  --border-strong: #2b4a8f;
+  --border-strong: #3a3a3a;
 }
