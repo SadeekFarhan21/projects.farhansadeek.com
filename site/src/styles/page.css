@@ -23,7 +23,8 @@
   font-weight: 700;
 }
 .page-intro a:hover {
-  text-decoration-color: var(--foreground);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 .page-label {
   display: flex;

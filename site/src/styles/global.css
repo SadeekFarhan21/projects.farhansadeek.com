@@ -37,7 +37,7 @@
   button,
   #main-content {
     border-radius: 4px;
-    outline-color: var(--muted-foreground);
+    outline-color: var(--accent);
     @apply outline-offset-4 focus-visible:outline-1 focus-visible:outline-solid;
   }
   button:not(:disabled),
@@ -62,7 +62,7 @@
 /* Inline links, as on the college notes site: white text on a dark hairline
    underline that turns white on hover. */
 @utility link {
-  @apply text-foreground decoration-border-strong hover:decoration-foreground underline underline-offset-[3px] transition-colors;
+  @apply text-foreground decoration-border-strong hover:text-accent hover:decoration-accent underline underline-offset-[3px] transition-colors;
 }
 
 :target {
@@ -97,4 +97,9 @@ html .link-preview {
 html,
 body {
   overflow-x: clip;
+}
+
+/* Selected text on navy, the family's one color */
+::selection {
+  background: rgb(30 58 138 / 0.65);
 }
