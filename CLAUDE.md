@@ -147,7 +147,7 @@ Wide, side-by-side layouts become unreadable; stack panels vertically instead.
 **No emoji or symbol glyphs in posts, charts or diagrams** (no ✅ ❌ ✓ ✗ ⚠ or similar). Say it in
 words ("correct", "wrong", "yes", "no"). Arrows used as notation ("256 → 1,024", "A → B edge") are fine.
 
-## Agent pages (/new and /to-do)
-The site's `/new` and `/to-do` pages render `site/agents/new.md` and `site/agents/to-do.md`, which
-agents write to. Their format and rules are in @AGENTS.md. The writing standard above is for posts,
-not for those two files.
+## Agent pages (/ideas, /new and /to-do)
+`/new` adds ideas to `/ideas` (stored in Supabase), and `/to-do` renders `site/agents/to-do.md`.
+How agents use them is in @AGENTS.md. The writing standard above is for posts, not for ideas or
+the to-do list.
