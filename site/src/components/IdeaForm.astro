@@ -1,0 +1,199 @@
+---
+// The /new form: sends an idea to the ideas API on algo.farhansadeek.com
+// (app/api/ideas/route.ts there), then opens /ideas. The passcode can be kept
+// in this browser so it only has to be typed once. Shared by research,
+// projects and writing.
+interface Props {
+  site: "research" | "writing" | "projects";
+}
+const { site } = Astro.props;
+const api = "https://algo.farhansadeek.com/api/ideas";
+---
+
+<form class="idea-form" data-idea-site={site} data-idea-api={api}>
+  <label>
+    <span>Idea</span>
+    <input name="title" required maxlength="200" placeholder="A short title" />
+  </label>
+  <label>
+    <span>Details <em>(optional)</em></span>
+    <textarea name="body" rows="6" maxlength="5000" placeholder="What it is, why it's worth doing, links"></textarea>
+  </label>
+  <label>
+    <span>From <em>(optional)</em></span>
+    <input name="author" maxlength="60" placeholder="Farhan" />
+  </label>
+  <label>
+    <span>Passcode</span>
+    <input name="passcode" type="password" required autocomplete="current-password" />
+  </label>
+  <label class="idea-form-keep">
+    <input name="keep" type="checkbox" />
+    <span>Remember the passcode on this device</span>
+  </label>
+  <div class="idea-form-actions">
+    <button type="submit">Add idea</button>
+    <p class="idea-form-status" role="status"></p>
+  </div>
+</form>
+
+<script>
+  const STORE_KEY = "ideas-passcode";
+
+  function stored(): string {
+    try {
+      return localStorage.getItem(STORE_KEY) ?? "";
+    } catch {
+      return "";
+    }
+  }
+  function remember(passcode: string | null) {
+    try {
+      if (passcode) localStorage.setItem(STORE_KEY, passcode);
+      else localStorage.removeItem(STORE_KEY);
+    } catch {
+      // Storage can be unavailable; the form still works without it
+    }
+  }
+
+  function setUp(form: HTMLFormElement) {
+    const passcode = form.elements.namedItem("passcode") as HTMLInputElement;
+    const keep = form.elements.namedItem("keep") as HTMLInputElement;
+    const button = form.querySelector("button")!;
+    const status = form.querySelector<HTMLElement>(".idea-form-status")!;
+    const saved = stored();
+    if (saved) {
+      passcode.value = saved;
+      keep.checked = true;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      status.textContent = "Saving…";
+      status.dataset.kind = "busy";
+      button.disabled = true;
+      try {
+        const response = await fetch(form.dataset.ideaApi!, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            site: form.dataset.ideaSite,
+            title: data.get("title"),
+            body: data.get("body"),
+            author: data.get("author"),
+            passcode: passcode.value,
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          status.textContent = result.error ?? "Could not save the idea.";
+          status.dataset.kind = "error";
+          return;
+        }
+        remember(keep.checked ? passcode.value : null);
+        location.href = `/ideas/#idea-${result.idea?.id ?? ""}`;
+      } catch {
+        status.textContent = "Could not reach the server. Try again.";
+        status.dataset.kind = "error";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  function init() {
+    document.querySelectorAll<HTMLFormElement>("form[data-idea-site]:not([data-idea-ready])").forEach((form) => {
+      form.dataset.ideaReady = "";
+      setUp(form);
+    });
+  }
+  document.addEventListener("astro:page-load", init);
+  init();
+</script>
+
+<style>
+  .idea-form {
+    --if-text: var(--foreground, var(--text, #f5f5f5));
+    --if-muted: var(--muted-foreground, var(--muted, #a3a3a3));
+    display: grid;
+    gap: 20px;
+    max-width: 40rem;
+    font-size: var(--type-size, 16px);
+    line-height: 1.6;
+    color: var(--body, var(--if-muted));
+  }
+  label {
+    display: grid;
+    gap: 6px;
+  }
+  label > span {
+    color: var(--if-text);
+  }
+  em {
+    font-style: normal;
+    color: var(--if-muted);
+  }
+  input:not([type="checkbox"]),
+  textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #262626;
+    border-radius: 6px;
+    background: #141414;
+    color: var(--if-text);
+    font: inherit;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--if-muted);
+    opacity: 0.6;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 1px solid var(--if-muted);
+    outline-offset: 0;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .idea-form-keep {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .idea-form-keep > span {
+    color: var(--if-muted);
+  }
+  .idea-form-keep input {
+    accent-color: var(--if-muted);
+  }
+  .idea-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--if-text);
+    color: #0a0a0a;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  button:hover {
+    opacity: 0.85;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .idea-form-status {
+    color: var(--if-muted);
+  }
+  .idea-form-status[data-kind="error"] {
+    color: #fbbf24;
+  }
+</style>

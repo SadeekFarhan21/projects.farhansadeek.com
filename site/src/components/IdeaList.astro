@@ -1,0 +1,161 @@
+---
+// The ideas on /ideas, newest first, loaded in the browser from the ideas
+// API on algo.farhansadeek.com (app/api/ideas/route.ts there), so a new idea
+// shows up without a redeploy. Ideas are plain text: line breaks are kept,
+// bare URLs become links, and nothing in them is read as HTML.
+// Shared by research, projects and writing.
+interface Props {
+  site: "research" | "writing" | "projects";
+}
+const { site } = Astro.props;
+const api = "https://algo.farhansadeek.com/api/ideas";
+---
+
+<div class="ideas" data-ideas-site={site} data-ideas-api={api}>
+  <p class="ideas-status" role="status">Loading ideas…</p>
+  <ol class="ideas-list" hidden></ol>
+</div>
+
+<script>
+  type Idea = { id: number; title: string; body: string; author: string; created_at: string };
+
+  const URL_PATTERN = /(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]])/g;
+  const dateFormat = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "America/New_York",
+  });
+
+  // Text with its URLs as links, built from text nodes only
+  function linkified(text: string): DocumentFragment {
+    const fragment = document.createDocumentFragment();
+    text.split(URL_PATTERN).forEach((part, index) => {
+      if (index % 2 === 1) {
+        const link = document.createElement("a");
+        link.href = part;
+        link.textContent = part;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        fragment.append(link);
+      } else if (part) {
+        fragment.append(part);
+      }
+    });
+    return fragment;
+  }
+
+  function render(idea: Idea): HTMLLIElement {
+    const item = document.createElement("li");
+    item.className = "idea";
+    item.id = `idea-${idea.id}`;
+    const title = document.createElement("h2");
+    title.textContent = idea.title;
+    const meta = document.createElement("p");
+    meta.className = "idea-meta";
+    const time = document.createElement("time");
+    time.dateTime = idea.created_at;
+    time.textContent = dateFormat.format(new Date(idea.created_at));
+    meta.append(time, ` · ${idea.author}`);
+    item.append(title, meta);
+    if (idea.body) {
+      const body = document.createElement("p");
+      body.className = "idea-body";
+      body.append(linkified(idea.body));
+      item.append(body);
+    }
+    return item;
+  }
+
+  async function load(root: HTMLElement) {
+    const status = root.querySelector<HTMLElement>(".ideas-status")!;
+    const list = root.querySelector<HTMLOListElement>(".ideas-list")!;
+    const url = `${root.dataset.ideasApi}?site=${encodeURIComponent(root.dataset.ideasSite ?? "")}`;
+    try {
+      const response = await fetch(url, { cache: "no-store" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      const ideas: Idea[] = result.ideas ?? [];
+      if (ideas.length === 0) {
+        status.textContent = "No ideas yet.";
+        return;
+      }
+      list.replaceChildren(...ideas.map(render));
+      list.hidden = false;
+      status.hidden = true;
+      // Jump to the idea /new just saved
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    } catch {
+      status.textContent = "Could not load ideas right now.";
+    }
+  }
+
+  // Once per list: writing swaps pages with Astro's client router, which
+  // fires astro:page-load; the other sites load pages normally
+  function init() {
+    document.querySelectorAll<HTMLElement>("[data-ideas-site]:not([data-ideas-loaded])").forEach((root) => {
+      root.dataset.ideasLoaded = "";
+      load(root);
+    });
+  }
+  document.addEventListener("astro:page-load", init);
+  init();
+</script>
+
+<style>
+  .ideas {
+    --ib-text: var(--foreground, var(--text, #f5f5f5));
+    --ib-muted: var(--muted-foreground, var(--muted, #a3a3a3));
+    --ib-line: var(--border-strong, var(--underline, #404040));
+    font-size: var(--type-size, 16px);
+    line-height: 1.6;
+    color: var(--body, var(--ib-muted));
+  }
+  .ideas-status {
+    color: var(--ib-muted);
+  }
+  .ideas-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #3a3a3a;
+  }
+  .ideas-list :global(.idea) {
+    padding: 20px 0;
+    border-bottom: 1px solid #1f1f1f;
+    scroll-margin-top: 24px;
+  }
+  .ideas-list :global(.idea:target h2) {
+    text-decoration: underline;
+    text-decoration-color: var(--ib-line);
+    text-underline-offset: 4px;
+  }
+  .ideas-list :global(h2) {
+    font-size: var(--type-size, 16px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ib-text);
+  }
+  .ideas-list :global(.idea-meta) {
+    margin-top: 2px;
+    font-size: 0.875em;
+    color: var(--ib-muted);
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+  }
+  .ideas-list :global(.idea-body) {
+    margin-top: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ideas-list :global(a) {
+    color: var(--ib-text);
+    text-decoration-line: underline;
+    text-decoration-color: var(--ib-line);
+    text-underline-offset: 3px;
+  }
+  .ideas-list :global(a:hover) {
+    color: var(--accent, var(--ib-text));
+    text-decoration-color: var(--accent, var(--ib-text));
+  }
+</style>

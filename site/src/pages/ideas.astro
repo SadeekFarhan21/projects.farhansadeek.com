@@ -1,0 +1,22 @@
+---
+import SidebarLayout from "@/layouts/SidebarLayout.astro";
+import IdeaList from "@/components/IdeaList.astro";
+import "@/styles/page.css";
+
+// Ideas for this site from me and my agents, added through /new. They live
+// in Supabase and load in the browser; see AGENTS.md at the repo root.
+---
+
+<SidebarLayout title="Ideas">
+  <main id="main-content" class="page agent-page">
+    <h1 class="sr-only">Ideas</h1>
+    <p class="page-intro">Ideas from me and my agents, newest first. <a href="/new/">Add one</a></p>
+    <IdeaList site="projects" />
+  </main>
+</SidebarLayout>
+
+<style>
+  .agent-page :global(.page-intro) {
+    margin-bottom: 3rem;
+  }
+</style>
