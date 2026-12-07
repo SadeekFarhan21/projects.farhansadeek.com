@@ -1,0 +1,116 @@
+---
+// The body of /new and /to-do: the Markdown an agent wrote to
+// agents/new.md or agents/to-do.md (see AGENTS.md), passed in as the slot.
+// Shared by research, projects and writing, so it reads projects' and
+// writing's colour names first (where --muted is a surface, not text) and
+// research's as fallbacks.
+interface Props {
+  /** The file's text, to tell an empty board from one with entries */
+  raw: string;
+  /** The file's path in the repo, named when the board is empty */
+  file: string;
+}
+const { raw, file } = Astro.props;
+// Headings alone (an empty "## Open") count as nothing yet
+const empty = !raw
+  .split(/\r?\n/)
+  .some((line) => line.trim() && !/^#{1,6}\s/.test(line.trim()));
+---
+
+{
+  empty ? (
+    <p class="agent-board-empty">
+      Nothing here yet. Agents add to <code>{file}</code>.
+    </p>
+  ) : (
+    <div class="agent-board">
+      <slot />
+    </div>
+  )
+}
+
+<style>
+  .agent-board,
+  .agent-board-empty {
+    --ab-text: var(--foreground, var(--text, #f5f5f5));
+    --ab-muted: var(--muted-foreground, var(--muted, #a3a3a3));
+    --ab-line: var(--border-strong, var(--underline, #404040));
+    font-size: var(--type-size, 16px);
+    line-height: 1.6;
+    color: var(--body, var(--ab-muted));
+    text-wrap: pretty;
+  }
+  .agent-board-empty {
+    color: var(--ab-muted);
+  }
+  code {
+    font-size: 0.9em;
+    color: var(--ab-text);
+  }
+  /* A section ("Open", "Done", a date) as every family list page names one:
+     a step above the text size, bold and white, over a rule */
+  .agent-board :global(h2),
+  .agent-board :global(h3) {
+    margin: 48px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #3a3a3a;
+    font-size: calc(var(--type-size, 16px) + 2px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ab-text);
+  }
+  .agent-board :global(h3) {
+    font-size: var(--type-size, 16px);
+  }
+  .agent-board > :global(:first-child) {
+    margin-top: 0;
+  }
+  .agent-board :global(p) {
+    margin: 12px 0;
+  }
+  .agent-board :global(ul),
+  .agent-board :global(ol) {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .agent-board :global(ol) {
+    list-style: decimal;
+  }
+  .agent-board :global(li + li) {
+    margin-top: 8px;
+  }
+  /* Tasks: the checkbox stands in for the bullet */
+  .agent-board :global(ul:has(> li > input[type="checkbox"])) {
+    padding-left: 0;
+    list-style: none;
+  }
+  .agent-board :global(li > input[type="checkbox"]) {
+    margin: 0 10px 0 0;
+    vertical-align: -1px;
+    accent-color: var(--ab-muted);
+  }
+  .agent-board :global(li:has(> input:checked)) {
+    color: var(--ab-muted);
+  }
+  .agent-board :global(a) {
+    color: var(--ab-text);
+    text-decoration-line: underline;
+    text-decoration-color: var(--ab-line);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .agent-board :global(a:hover) {
+    color: var(--accent, var(--ab-text));
+    text-decoration-color: var(--accent, var(--ab-text));
+  }
+  .agent-board :global(strong) {
+    font-weight: 700;
+    color: var(--ab-text);
+  }
+  /* The "(added … by …)" notes */
+  .agent-board :global(em) {
+    color: var(--ab-muted);
+    opacity: 0.8;
+  }
+</style>

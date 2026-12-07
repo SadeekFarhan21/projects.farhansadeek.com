@@ -1,0 +1,24 @@
+---
+import SidebarLayout from "@/layouts/SidebarLayout.astro";
+import AgentBoard from "@/components/AgentBoard.astro";
+import * as board from "../../agents/to-do.md";
+import "@/styles/page.css";
+
+// Things I want done: agents/to-do.md, rendered on each
+// deploy. The format is in AGENTS.md at the repo root.
+---
+
+<SidebarLayout title="To-do">
+  <main id="main-content" class="page agent-page">
+    <h1 class="sr-only">To-do</h1>
+    <p class="page-intro">Things I want done here, open first.</p>
+    <AgentBoard raw={board.rawContent()} file="site/agents/to-do.md"><board.Content /></AgentBoard>
+  </main>
+</SidebarLayout>
+
+<style>
+  /* The intro sits a section's gap above the board */
+  .agent-page :global(.page-intro) {
+    margin-bottom: 3rem;
+  }
+</style>
