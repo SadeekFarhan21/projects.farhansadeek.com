@@ -99,7 +99,7 @@ body {
   overflow-x: clip;
 }
 
-/* Selected text on navy, the family's one color */
+/* Selected text on the theme's blue, the family's one color */
 ::selection {
-  background: rgb(30 58 138 / 0.65);
+  background: var(--selection);
 }

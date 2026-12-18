@@ -68,9 +68,9 @@ async function inductionHeatmap(node: Element) {
   });
 
   const hi = max(d.scores, (s: Cell) => s.score) ?? 1;
-  const color = scaleSequential<string>(
-    interpolateRgb("#161b21", t.accent)
-  ).domain([0, hi]);
+  // Built on each call, so the empty end follows the page's theme
+  const color = (v: number) =>
+    scaleSequential<string>(interpolateRgb(t.low, t.accent)).domain([0, hi])(v);
   const isCanonical = new Set(d.canonical.map(c => `${c.layer}-${c.head}`));
   const aria =
     `Induction score for all ${d.scores.length} attention heads of GPT-2 small, by layer and head. ` +
@@ -268,7 +268,7 @@ async function inductionRanked(node: Element) {
       .attr("width", (s: Cell) => x(s.score))
       .attr("height", barH)
       .attr("rx", 4)
-      .attr("fill", (_d: Cell, i: number) => (i < 5 ? t.accent : "#33404d"));
+      .attr("fill", (_d: Cell, i: number) => (i < 5 ? t.accent : t.dim));
     g.append("text")
       .attr("x", (s: Cell) => padL + x(s.score) + 8)
       .attr("y", textY)
@@ -298,7 +298,7 @@ async function inductionRanked(node: Element) {
 
   legend(node, [
     { label: "Canonical induction heads", swatch: t.accent },
-    { label: "Next highest", swatch: "#33404d" },
+    { label: "Next highest", swatch: "var(--fig-dim)" },
   ]);
   caption(
     node,
@@ -541,7 +541,7 @@ function grpoAdvantage(node: Element) {
           Math.max(Math.abs(a) * SCALE, a === 0 ? 2 : 0)
         )
         .attr("fill", (a: number) =>
-          a === 0 ? "#33404d" : a > 0 ? t.accent : "#e08a5a"
+          a === 0 ? t.dim : a > 0 ? t.accent : "#e08a5a"
         );
 
       const dead = std === 0;

@@ -4,6 +4,9 @@
 For each diagram in ALT below:
   diagrams/png/<name>.png  (4-5k px wide render, kept out of public/ so it is not deployed)
   -> public/img/diagrams/<name>.webp  (2400 px wide, what the posts load)
+  diagrams/png-light/<name>.png  (the same drawing for the light theme; not
+  committed, so on a fresh clone the committed WebP is kept as it is)
+  -> public/img/diagrams/<name>-light.webp
 and every <figure data-figure="diagram:<name>"></figure> in src/content/posts is
 replaced with an <img> figure that opens full size on click.
 
@@ -11,12 +14,14 @@ Re-render a diagram after editing site/diagrams/<name>.excalidraw with the
 site-local renderer, which swaps in the site's fonts (see its template):
   <excalidraw skill venv>/bin/python tools/excalidraw/render_excalidraw.py \
     diagrams/<name>.excalidraw --output diagrams/png/<name>.png --scale 2
-then run this script again. In the .excalidraw files, fontFamily 2 marks text
+then run this script again (add --theme light --output diagrams/png-light/<name>.png
+for the light picture; tools/excalidraw/render-all.sh does both for every
+diagram). Posts name only the dark picture: src/lib/render.mjs adds the light
+one beside it when the page is built. In the .excalidraw files, fontFamily 2 marks text
 (rendered in Quicksand) and fontFamily 3 marks code (rendered in Fragment Mono).
 """
 import pathlib
 import re
-import subprocess
 import sys
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
@@ -86,6 +91,19 @@ ALT = {
 }
 
 
+def to_webp(png: pathlib.Path, webp: pathlib.Path) -> tuple[int, int]:
+    """Resize a render to WIDTH and save it as WebP; returns its size."""
+    from PIL import Image
+
+    Image.MAX_IMAGE_PIXELS = None
+    with Image.open(png) as im:
+        im = im.convert("RGB")
+        h = round(im.height * WIDTH / im.width)
+        im = im.resize((WIDTH, h), Image.LANCZOS)
+        im.save(webp, "WEBP", quality=88, method=6)
+    return WIDTH, h
+
+
 def main() -> int:
     missing = [n for n in ALT if not (PNG / f"{n}.png").exists()]
     if missing:
@@ -94,14 +112,13 @@ def main() -> int:
 
     for name in ALT:
         png, webp = PNG / f"{name}.png", IMG / f"{name}.webp"
-        tmp = IMG / f".{name}.resized.png"
-        subprocess.run(["sips", "--resampleWidth", str(WIDTH), str(png), "--out", str(tmp)], check=True, capture_output=True)
-        subprocess.run(["cwebp", "-quiet", "-q", "88", "-m", "6", str(tmp), "-o", str(webp)], check=True)
-        tmp.unlink()
-        w, h = (int(x) for x in subprocess.run(
-            ["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(webp)], capture_output=True, text=True
-        ).stdout.split()[-3::2])
+        w, h = to_webp(png, webp)
         print(f"{name:26} {png.stat().st_size // 1024:5} KB png -> {webp.stat().st_size // 1024:4} KB webp ({w}x{h})")
+        light = PNG.with_name("png-light") / f"{name}.png"
+        if light.exists():
+            to_webp(light, IMG / f"{name}-light.webp")
+        elif not (IMG / f"{name}-light.webp").exists():
+            print(f"{name}: no light render (diagrams/png-light/{name}.png)")
         ALT[name] = (ALT[name], w, h)
 
     swapped = 0

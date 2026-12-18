@@ -10,6 +10,8 @@
 //      an id on every h2..h6 for the contents list and in-page links
 //   3. the post filters: citations inline, diagram aspect ratios, tables in
 //      a scroll box, and external links opening in a new tab
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import MarkdownIt from "markdown-it";
 import texmath from "markdown-it-texmath";
 import temml from "temml";
@@ -150,6 +152,34 @@ function diagramRatios(html) {
   });
 }
 
+// Each diagram is drawn twice, for the dark page and the light one
+// (tools/excalidraw/palette.json): <name>.webp and <name>-light.webp, or
+// .svg for the clickable ones. A post names the dark picture; here the light
+// one is put beside it, and figures.css shows the one for the page's theme.
+// (the site builds from its own folder, site/)
+const DIAGRAMS = join(process.cwd(), "public", "img", "diagrams");
+const EXCAL_LINK = /<a href="\/img\/diagrams\/([a-z0-9-]+)\.webp" class="excal-link"([^>]*)>(<img\b[^>]*>)<\/a>/g;
+const EXCAL_SVG = /(<figure class="excal excal-interactive" data-diagram="([a-z0-9-]+)"[^>]*>)<svg class="excal-svg"([\s\S]*?<\/svg>)/g;
+function diagramThemes(html) {
+  return html
+    .replace(EXCAL_LINK, (match, name, attrs, img) => {
+      if (!existsSync(join(DIAGRAMS, `${name}-light.webp`))) return match;
+      const light = img.replaceAll(`/img/diagrams/${name}.webp`, `/img/diagrams/${name}-light.webp`);
+      return (
+        `<a href="/img/diagrams/${name}.webp" class="excal-link excal-dark"${attrs}>${img}</a>` +
+        `<a href="/img/diagrams/${name}-light.webp" class="excal-link excal-light"${attrs}>${light}</a>`
+      );
+    })
+    .replace(EXCAL_SVG, (match, open, name, rest) => {
+      const file = join(DIAGRAMS, `${name}-light.svg`);
+      if (!existsSync(file)) return match;
+      // The light drawing, with the dark one's label (its alt text)
+      const label = /^[^>]*?\saria-label="[^"]*"/.exec(rest)?.[0].match(/aria-label="[^"]*"/)?.[0] ?? "";
+      const light = readFileSync(file, "utf8").replace('class="excal-svg"', `class="excal-svg excal-light" ${label}`);
+      return `${open}<svg class="excal-svg excal-dark"${rest}${light}`;
+    });
+}
+
 // Markdown tables scroll inside a labelled box (code renders as a <table>
 // inside figure.highlight and is left alone: only tables with a <thead>)
 const TABLE = /<table>(\s*<thead>[\s\S]*?<\/table>)/g;
@@ -191,7 +221,7 @@ export function renderPost(markdown) {
   let html = md.render(text);
   html = html.replace(/(?:<|&lt;)!--code￼(\d+)--(?:>|&gt;)/g, (_, i) => stash[Number(i)]);
   html = citations(html);
-  html = diagramRatios(html);
+  html = diagramThemes(diagramRatios(html));
   html = wrapTables(html);
   html = externalLinks(html);
   return html;

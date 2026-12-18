@@ -90,8 +90,12 @@ const structuredData = article
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
 
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161412" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Light or dark, set before the first paint from the choice every
+         farhansadeek.com site shares (a cookie), or the system's setting.
+         Not deferred: it must run before the page is drawn -->
+    <script is:inline src="https://www.farhansadeek.com/theme.js"></script>
 
     <Font cssVariable="--font-quicksand" preload />
     <Font cssVariable="--font-azeret-mono" />
@@ -113,7 +117,7 @@ const structuredData = article
     <script is:inline src="https://www.farhansadeek.com/site-wheel.js" defer></script>
   </head>
   <body
-    class="bg-background font-app text-body antialiased selection:bg-white/10 flex min-h-svh flex-col"
+    class="bg-background font-app text-body antialiased flex min-h-svh flex-col"
   >
     <slot />
   </body>

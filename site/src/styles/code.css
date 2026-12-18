@@ -3,13 +3,8 @@
    as one unit, no font ligatures, and a GitHub-dark syntax palette on the
    farhansadeek.com surface (#141414 inside a #262626 frame). */
 
-:root {
-  --code-bg: #141414;
-  --code-head: #101010;
-  --code-border: #262626;
-  --code-ink: #e5e5e5;
-  --code-muted: #a3a3a3;
-}
+/* The --code-* and --hl-* colours are the theme's (theme.css): GitHub's dark
+   palette on the dark page, its light one on the light page. */
 
 /* ---------------------------------------------------------------- block */
 
@@ -40,7 +35,7 @@ html .post-content figure.highlight table {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #404040 transparent;
+  scrollbar-color: var(--code-scroll) transparent;
 }
 html .post-content figure.highlight tbody,
 html .post-content figure.highlight tr {
@@ -142,7 +137,7 @@ html .post-content figure.highlight :is(.btn-copy, .btn-view-raw) {
   transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 html .post-content figure.highlight :is(.btn-copy, .btn-view-raw):hover {
-  background: #1f1f1f;
+  background: var(--code-hover);
   border-color: var(--code-border);
   color: var(--code-ink);
 }
@@ -152,7 +147,7 @@ html .post-content figure.highlight :is(.btn-copy, .btn-view-raw):focus-visible 
   outline-offset: 2px;
 }
 html .post-content figure.highlight .btn-copy.is-copied {
-  color: #7ee2a8;
+  color: var(--code-copied);
 }
 html .post-content figure.highlight :is(.btn-copy, .btn-view-raw) svg {
   width: 14px;
@@ -161,17 +156,17 @@ html .post-content figure.highlight :is(.btn-copy, .btn-view-raw) svg {
 
 /* --------------------------------------------------------- syntax colors */
 
-html .post-content pre :is(.keyword, .selector-tag, .meta .keyword) { color: #ff7b72; }
-html .post-content pre :is(.title, .title.function_, .section) { color: #d2a8ff; }
-html .post-content pre :is(.title.class_, .type, .built_in, .class .title) { color: #ffa657; }
-html .post-content pre :is(.string, .regexp, .meta .string, .symbol) { color: #a5d6ff; }
-html .post-content pre :is(.number, .literal, .attr, .attribute, .variable.constant_, .selector-attr) { color: #79c0ff; }
-html .post-content pre :is(.comment, .quote) { color: #8b949e; font-style: italic; }
+html .post-content pre :is(.keyword, .selector-tag, .meta .keyword) { color: var(--hl-keyword); }
+html .post-content pre :is(.title, .title.function_, .section) { color: var(--hl-title); }
+html .post-content pre :is(.title.class_, .type, .built_in, .class .title) { color: var(--hl-type); }
+html .post-content pre :is(.string, .regexp, .meta .string, .symbol) { color: var(--hl-string); }
+html .post-content pre :is(.number, .literal, .attr, .attribute, .variable.constant_, .selector-attr) { color: var(--hl-number); }
+html .post-content pre :is(.comment, .quote) { color: var(--hl-comment); font-style: italic; }
 html .post-content pre :is(.params, .variable, .property, .subst) { color: var(--code-ink); }
-html .post-content pre :is(.meta, .doctag, .decorator) { color: #8b949e; }
+html .post-content pre :is(.meta, .doctag, .decorator) { color: var(--hl-comment); }
 html .post-content pre .operator { color: var(--code-ink); }
-html .post-content pre .addition { color: #aff5b4; background: rgb(46 160 67 / 0.15); }
-html .post-content pre .deletion { color: #ffdcd7; background: rgb(248 81 73 / 0.15); }
+html .post-content pre .addition { color: var(--hl-add); background: var(--hl-add-bg); }
+html .post-content pre .deletion { color: var(--hl-del); background: var(--hl-del-bg); }
 html .post-content pre .emphasis { font-style: italic; }
 html .post-content pre .strong { font-weight: 700; }
 
