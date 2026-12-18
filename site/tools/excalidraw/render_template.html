@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Quicksand:wght@500;700&display=block">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0a0a0a; overflow: hidden; }
+    body { background: transparent; overflow: hidden; }
     #root { display: inline-block; }
     #root svg { display: block; }
     /* Diagrams show code and addresses, so render every character as typed. */
@@ -41,7 +41,19 @@
       }
     }
 
-    window.renderDiagram = async function(jsonData) {
+    // The page's two themes (palette.json): every stroke, fill and text
+    // colour is looked up in the theme's table, and the canvas takes the
+    // theme's page colour, so one drawing gives a dark and a light picture.
+    function applyTheme(elements, appState, theme) {
+      const swap = (c) => (typeof c === "string" && theme.colors[c.toLowerCase()]) || c;
+      for (const el of elements) {
+        el.strokeColor = swap(el.strokeColor);
+        el.backgroundColor = swap(el.backgroundColor);
+      }
+      appState.viewBackgroundColor = theme.background;
+    }
+
+    window.renderDiagram = async function(jsonData, theme) {
       try {
         const data = typeof jsonData === "string" ? JSON.parse(jsonData) : jsonData;
         const elements = data.elements || [];
@@ -50,6 +62,7 @@
 
         appState.viewBackgroundColor = appState.viewBackgroundColor || "#0a0a0a";
         appState.exportWithDarkMode = false;
+        if (theme) applyTheme(elements, appState, theme);
 
         const svg = await exportToSvg({
           elements: elements,

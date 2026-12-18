@@ -6,7 +6,9 @@ each listed box gets that link, the diagram is rendered to SVG with the site's
 fonts, and every link gets a tooltip. The result goes to
 public/img/diagrams/<name>.svg, which tools/embed-diagrams.py inlines in the post
 in place of the WebP, so hovering a box highlights it and clicking it jumps to
-the section that explains it.
+the section that explains it. A second one, <name>-light.svg, is drawn for the
+light theme (tools/excalidraw/palette.json); src/lib/render.mjs puts it in the
+page beside the dark one.
 
   <excalidraw skill venv>/bin/python tools/interactive-diagrams.py
 """
@@ -25,6 +27,11 @@ RENDER = SITE / "tools" / "excalidraw" / "render_excalidraw.py"
 
 
 def build(links_path: pathlib.Path) -> None:
+    for theme in ("dark", "light"):
+        build_theme(links_path, theme)
+
+
+def build_theme(links_path: pathlib.Path, theme: str) -> None:
     name = links_path.name[: -len(".links.json")]
     links = json.loads(links_path.read_text())
     data = json.loads((DIAGRAMS / f"{name}.excalidraw").read_text())
@@ -40,8 +47,13 @@ def build(links_path: pathlib.Path) -> None:
         src.write_text(json.dumps(data))
         svg_path = pathlib.Path(tmp) / f"{name}.svg"
         subprocess.run([sys.executable, str(RENDER), str(src), "--output", str(pathlib.Path(tmp) / "x.png"),
-                        "--scale", "1", "--svg", str(svg_path)], check=True, capture_output=True)
+                        "--scale", "1", "--svg", str(svg_path), "--theme", theme], check=True, capture_output=True)
         svg = svg_path.read_text()
+    finish(name, svg, links, theme)
+
+
+def finish(name: str, svg: str, links: dict, theme: str) -> None:
+    """Turn a rendered SVG (its boxes already linked) into the page's version."""
     # The page already loads Quicksand and Fragment Mono; drop Excalidraw's embedded fonts.
     svg = re.sub(r"<style[^>]*>[\s\S]*?</style>", "", svg)
     tips = {v["href"]: v["tip"] for v in links.values()}
@@ -55,8 +67,9 @@ def build(links_path: pathlib.Path) -> None:
     svg = svg.replace("<svg ", '<svg class="excal-svg" role="img" ', 1)
     # One line, so the Markdown renderer keeps it as a single HTML block.
     svg = re.sub(r">\s+<", "><", svg).replace("\n", " ")
-    (OUT / f"{name}.svg").write_text(svg)
-    print(f"{name}: {len(links)} links, {len(svg) // 1024} KB")
+    suffix = "" if theme == "dark" else "-light"
+    (OUT / f"{name}{suffix}.svg").write_text(svg)
+    print(f"{name}{suffix}: {len(links)} links, {len(svg) // 1024} KB")
 
 
 def main() -> int:

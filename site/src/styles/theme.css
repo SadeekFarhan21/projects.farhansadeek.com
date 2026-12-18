@@ -27,24 +27,124 @@
   --font-weight-black: 900;
 }
 
-/* farhansadeek.com's palette, so every site in the family reads as one.
-   Dark only, black and white in three steps: white for names and titles
-   (#fafafa), a light grey for the words you read (#d4d4d4, 13:1 on
-   #0a0a0a), a dim grey for details such as dates, tags and labels
-   (#a3a3a3, 7.8:1). Faint rules between entries, a brighter rule under a
-   section's name and link underlines (#3a3a3a). One color, sky blue (#9cc3ff), and only when the visitor acts:
-   a link under the pointer, focus, selected text, as on farhansadeek.com. */
+/* farhansadeek.com's palette, so every site in the family reads as one, in
+   two themes. Which one shows is set on <html data-theme> by
+   www.farhansadeek.com/theme.js (the reader's choice, shared across the
+   family's sites, or their system's setting).
+
+   Dark, the default: a warm charcoal page, a soft white for names and titles,
+   a light grey for the words you read, a dimmer grey for details such as
+   dates, tags and labels. Faint rules between entries, a brighter one under
+   a section's name and under links. One colour, sky blue, and only when the
+   visitor acts: a link under the pointer, focus, selected text. */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #fafafa;
+  --background: #161412;
+  --foreground: #f5f1ea;
   --accent: #9cc3ff;
-  --accent-foreground: #0a0a0a;
-  --muted: #141414;
-  --body: #d4d4d4;
-  --muted-foreground: #a3a3a3;
-  --border: #1f1f1f;
+  --accent-foreground: #161412;
+  --muted: #201d1a;
+  --body: #d6d0c6;
+  --muted-foreground: #a8a297;
+  --border: #2a2623;
   /* Table rules and link underlines need more weight than hairlines do. */
-  --border-strong: #3a3a3a;
+  --border-strong: #454039;
+  --selection: rgb(30 58 138 / 0.65);
+
+  /* Post blocks (post.css) */
+  --text: #f5f1ea;
+  --underline: #4a453e;
+  --surface: #201d1a;
+  --line: #302c28;
+  --stripe: #1b1916;
+
+  /* Code (code.css): GitHub's dark syntax colours on the raised surface */
+  --code-bg: #201d1a;
+  --code-head: #1b1916;
+  --code-border: #302c28;
+  --code-ink: #e8e3da;
+  --code-muted: #a8a297;
+  --code-hover: #2a2623;
+  --code-scroll: #4a453e;
+  --code-copied: #7ee2a8;
+  --hl-keyword: #ff7b72;
+  --hl-title: #d2a8ff;
+  --hl-type: #ffa657;
+  --hl-string: #a5d6ff;
+  --hl-number: #79c0ff;
+  --hl-comment: #8b949e;
+  --hl-add: #aff5b4;
+  --hl-add-bg: rgb(46 160 67 / 0.15);
+  --hl-del: #ffdcd7;
+  --hl-del-bg: rgb(248 81 73 / 0.15);
+
+  /* Charts (figures.css, figure-kit.ts) */
+  --fig-low: #1d2228;
+  --fig-dim: #3a4753;
+  --warn: #fbbf24;
+}
+
+/* Light: cream paper and near-black ink, the same steps the other way up.
+   The accent is a deep blue; code takes GitHub's light syntax colours. */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f2ecdf;
+  --foreground: #1c1b19;
+  --accent: #1d4ed8;
+  --accent-foreground: #ffffff;
+  --muted: #faf6ec;
+  --body: #3b3833;
+  --muted-foreground: #68635a;
+  --border: #e2dac9;
+  --border-strong: #cfc6b4;
+  --selection: rgb(29 78 216 / 0.18);
+
+  --text: #1c1b19;
+  --underline: #cfc6b4;
+  --surface: #faf6ec;
+  --line: #dfd7c6;
+  --stripe: #f6f1e5;
+
+  --code-bg: #faf6ec;
+  --code-head: #f4eee1;
+  --code-border: #dfd7c6;
+  --code-ink: #24292f;
+  --code-muted: #68635a;
+  --code-hover: #ece5d5;
+  --code-scroll: #cfc6b4;
+  --code-copied: #1a7f37;
+  --hl-keyword: #cf222e;
+  --hl-title: #8250df;
+  --hl-type: #953800;
+  --hl-string: #0a3069;
+  --hl-number: #0550ae;
+  --hl-comment: #6e7781;
+  --hl-add: #116329;
+  --hl-add-bg: rgb(46 160 67 / 0.15);
+  --hl-del: #82071e;
+  --hl-del-bg: rgb(248 81 73 / 0.12);
+
+  --fig-low: #e3e6e6;
+  --fig-dim: #c3cbd2;
+  --warn: #92400e;
+}
+
+/* The family's theme script paints the browser's own chrome (the address
+   bar on phones) in the page colour, which it reads as --bg */
+:root {
+  --bg: var(--background);
+  /* ...and the phone dials (www.farhansadeek.com/site-wheel.js) take their
+     colours from these */
+  --site-wheel-text: var(--foreground);
+  --site-wheel-muted: var(--muted-foreground);
+  --site-wheel-sep: var(--border-strong);
+  --site-wheel-bg: var(--background);
+}
+
+/* Colours cross-fade while the theme switches (theme.js sets the class for
+   that moment only), so hovers keep their own quick transitions */
+:root.theme-switching,
+:root.theme-switching :is(body, main, nav, aside, a, p, li, h1, h2, h3, h4, span, td, th, pre, code, figure, button) {
+  transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease !important;
 }

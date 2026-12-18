@@ -65,7 +65,7 @@ The AOF is a log of write commands in the same RESP format clients send, and rep
 
 Everything runs on one thread.
 
-<figure class="excal" data-diagram="redis-event-loop"><a href="/img/diagrams/redis-event-loop.webp" class="excal-link" aria-label="Open the diagram full size"><img src="/img/diagrams/redis-event-loop.webp" alt="The single-threaded event loop of the Redis clone: commands fill an AOF buffer and per-client reply buffers, and before_sleep runs Aof::flush before try_write on every iteration, so no reply leaves before its write is durable." width="2400" height="3554" loading="lazy" decoding="async"></a></figure>
+<figure class="excal" data-diagram="redis-event-loop"><a href="/img/diagrams/redis-event-loop.webp" class="excal-link" aria-label="Open the diagram full size"><img src="/img/diagrams/redis-event-loop.webp" alt="The single-threaded event loop of the Redis clone: commands fill an AOF buffer and per-client reply buffers, and before_sleep runs Aof::flush before try_write on every iteration, so no reply leaves before its write is durable." width="2400" height="3555" loading="lazy" decoding="async"></a></figure>
 
 One loop iteration does four things in order.
 

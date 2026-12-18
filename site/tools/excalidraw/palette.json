@@ -1,0 +1,63 @@
+{
+  "_comment": "The diagrams are drawn once, for the old near-black page, in the colours on the left. Each theme's render swaps them for the colours on the right (render_template.html): the dark theme's warm charcoal page, and the light theme's cream paper, where light ink on dark boxes becomes dark ink on pale tints of the same hues. A colour not listed is left as drawn.",
+  "dark": {
+    "background": "#161412",
+    "colors": {
+      "#0a0a0a": "#161412",
+      "#121212": "#1c1a17",
+      "#171717": "#211e1b",
+      "#1a1a1a": "#262320",
+      "#1c1c1c": "#262320",
+      "#262626": "#302c28",
+      "#333333": "#3d3934",
+      "#404040": "#4a453e"
+    }
+  },
+  "light": {
+    "background": "#f2ecdf",
+    "colors": {
+      "#0a0a0a": "#f2ecdf",
+      "#121212": "#f7f2e7",
+      "#171717": "#faf6ec",
+      "#1a1a1a": "#fdfaf2",
+      "#1c1c1c": "#fdfaf2",
+      "#262626": "#e6dece",
+      "#333333": "#d6cdbb",
+      "#404040": "#cfc6b4",
+      "#737373": "#9a9488",
+      "#8a8a8a": "#8c867b",
+      "#a3a3a3": "#68635a",
+      "#e5e5e5": "#2f2c28",
+      "#f5f5f5": "#1c1b19",
+      "#ffffff": "#1c1b19",
+      "#6aa8eb": "#1f5fae",
+      "#5a9fe6": "#2f6fc4",
+      "#0f1c2e": "#dfeaf8",
+      "#1f4f86": "#cfe0f5",
+      "#ec9a66": "#b4571d",
+      "#f2c4a5": "#a8571f",
+      "#fdba74": "#a8571f",
+      "#e0884f": "#c8672a",
+      "#2b1a10": "#fbe6d5",
+      "#7c3a1a": "#f3d3bd",
+      "#6cc596": "#1f7a4d",
+      "#4ade80": "#15803d",
+      "#5bb486": "#2f8f5f",
+      "#10241a": "#dcf0e3",
+      "#1f5139": "#cdebd9",
+      "#b59ce0": "#6b46b8",
+      "#c4b5fd": "#6b46b8",
+      "#a58bd6": "#7a57c2",
+      "#1f1729": "#ebe3f7",
+      "#f47067": "#c0392f",
+      "#fca5a5": "#c0392f",
+      "#f06a60": "#cf4439",
+      "#2d1414": "#fbe0dc",
+      "#3a1515": "#fbe0dc",
+      "#8b1f1f": "#f6cfca",
+      "#ddb056": "#8f6a0e",
+      "#d4a243": "#a97a14",
+      "#261d0b": "#f6ebc8"
+    }
+  }
+}

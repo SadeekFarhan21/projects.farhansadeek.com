@@ -81,7 +81,7 @@ The frame lives on the interrupted thread's own stack, not a per-hart trap stack
 
 The scheduler is a static table of 32 threads, a FIFO run queue under one spinlock, and one idle thread per hart made from the boot flow. Its states are these.
 
-<figure class="excal" data-diagram="riscv-thread-states"><a href="/img/diagrams/riscv-thread-states.webp" class="excal-link" aria-label="Open the diagram full size"><img src="/img/diagrams/riscv-thread-states.webp" alt="Kernel thread state machine: UNUSED to RUNNABLE on thread_create, RUNNABLE and RUNNING via the scheduler and yield or preemption, RUNNING to SLEEPING and back to RUNNABLE on wakeup, and RUNNING to ZOMBIE to UNUSED on exit and join." width="2400" height="2090" loading="lazy" decoding="async"></a></figure>
+<figure class="excal" data-diagram="riscv-thread-states"><a href="/img/diagrams/riscv-thread-states.webp" class="excal-link" aria-label="Open the diagram full size"><img src="/img/diagrams/riscv-thread-states.webp" alt="Kernel thread state machine: UNUSED to RUNNABLE on thread_create, RUNNABLE and RUNNING via the scheduler and yield or preemption, RUNNING to SLEEPING and back to RUNNABLE on wakeup, and RUNNING to ZOMBIE to UNUSED on exit and join." width="2400" height="2091" loading="lazy" decoding="async"></a></figure>
 
 xv6 switches from a thread to a per-CPU scheduler context and from there to the next thread, which is two register switches for every thread switch. I switch directly from the old thread to the new one. That halves the switches, and the price is a lock handoff that I describe below.
 

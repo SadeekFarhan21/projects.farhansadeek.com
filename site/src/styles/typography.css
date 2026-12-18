@@ -185,9 +185,9 @@
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
     @apply flex border-0 outline-none;
-    background-color: #0d1117 !important;
+    background-color: var(--code-bg) !important;
     border: 0 !important;
-    color: #e6edf3;
+    color: var(--code-ink);
 
     code {
       color: inherit;

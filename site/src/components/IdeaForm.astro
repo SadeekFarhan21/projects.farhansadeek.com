@@ -138,9 +138,9 @@ const api = "https://algo.farhansadeek.com/api/ideas";
   textarea {
     width: 100%;
     padding: 8px 12px;
-    border: 1px solid #262626;
+    border: 1px solid var(--line, #262626);
     border-radius: 6px;
-    background: #141414;
+    background: var(--surface, #141414);
     color: var(--if-text);
     font: inherit;
   }
@@ -177,7 +177,7 @@ const api = "https://algo.farhansadeek.com/api/ideas";
     padding: 8px 16px;
     border-radius: 6px;
     background: var(--if-text);
-    color: #0a0a0a;
+    color: var(--background, #0a0a0a);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -194,6 +194,6 @@ const api = "https://algo.farhansadeek.com/api/ideas";
     color: var(--if-muted);
   }
   .idea-form-status[data-kind="error"] {
-    color: #fbbf24;
+    color: var(--warn, #fbbf24);
   }
 </style>

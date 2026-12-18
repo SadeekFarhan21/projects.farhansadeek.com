@@ -75,6 +75,7 @@ def render(
     scale: int = 2,
     max_width: int = 1920,
     svg_output: Path | None = None,
+    theme: str = "dark",
 ) -> Path:
     """Render an .excalidraw file to PNG (and optionally SVG). Returns the PNG path."""
     # Import playwright here so validation errors show before import errors
@@ -146,7 +147,9 @@ def render(
 
         # Inject the diagram data and render
         json_str = json.dumps(data)
-        result = page.evaluate(f"window.renderDiagram({json_str})")
+        # The theme's colours (palette.json, beside this script)
+        palette = json.loads((Path(__file__).parent / "palette.json").read_text())[theme]
+        result = page.evaluate(f"window.renderDiagram({json_str}, {json.dumps(palette)})")
 
         if not result or not result.get("success"):
             error_msg = result.get("error", "Unknown render error") if result else "renderDiagram returned null"
@@ -178,6 +181,7 @@ def main() -> None:
     parser.add_argument("--output", "-o", type=Path, default=None, help="Output PNG path (default: same name with .png)")
     parser.add_argument("--scale", "-s", type=int, default=2, help="Device scale factor (default: 2)")
     parser.add_argument("--width", "-w", type=int, default=1920, help="Max viewport width (default: 1920)")
+    parser.add_argument("--theme", choices=["dark", "light"], default="dark", help="Which page theme to draw for (palette.json; default: dark)")
     parser.add_argument("--svg", type=Path, default=None, help="Also save the rendered SVG (site fonts applied) to this path")
     args = parser.parse_args()
 
@@ -185,7 +189,7 @@ def main() -> None:
         print(f"ERROR: File not found: {args.input}", file=sys.stderr)
         sys.exit(1)
 
-    png_path = render(args.input, args.output, args.scale, args.width, args.svg)
+    png_path = render(args.input, args.output, args.scale, args.width, args.svg, args.theme)
     print(str(png_path))
 
 

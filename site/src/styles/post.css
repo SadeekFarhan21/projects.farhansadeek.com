@@ -6,12 +6,9 @@
    Hexo theme's site.css. */
 
 :root {
-  --text: #f5f5f5;
-  --muted: #a3a3a3;
-  --underline: #404040;
-  --surface: #141414;
-  --line: #262626;
-  --prose: var(--muted);
+  /* --text, --underline, --surface, --line and --stripe are the theme's
+     (theme.css) */
+  --prose: var(--muted-foreground);
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   /* Post blocks (code, tables, charts, diagrams, display math, details):
      one frame and one vertical rhythm */
@@ -104,7 +101,7 @@
   border-radius: var(--block-radius);
 }
 .post-content .table-wrap:focus-visible {
-  outline: 1px solid var(--muted);
+  outline: 1px solid var(--muted-foreground);
   outline-offset: 4px;
 }
 .post-content .table-wrap > table {
@@ -137,7 +134,7 @@
   border-bottom: 0;
 }
 .post-content .table-wrap tbody tr:nth-child(even) td {
-  background-color: #0f0f0f;
+  background-color: var(--stripe);
 }
 .post-content .table-wrap tbody tr:hover td {
   background-color: var(--surface);
@@ -185,7 +182,7 @@
   font-style: normal;
 }
 .post-content blockquote p {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .post-content blockquote p::before,
 .post-content blockquote p::after {
@@ -226,7 +223,7 @@
   font-size: inherit;
   vertical-align: baseline;
   white-space: nowrap;
-  color: var(--muted);
+  color: var(--muted-foreground);
   text-decoration: none;
   transition: color 150ms var(--ease);
 }
@@ -254,7 +251,7 @@
   list-style-position: inside;
 }
 .post-content ol.references > li::marker {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-weight: 450;
 }
 

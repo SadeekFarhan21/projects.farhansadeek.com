@@ -17,14 +17,37 @@ export type Theme = {
   border: string;
   accent: string;
   surface: string;
+  /** The empty end of a heat scale: a step off the page colour. */
+  low: string;
+  /** Backdrop marks: the bars and cells that are context, not the subject. */
+  dim: string;
 };
 
+/**
+ * The page's colours, read each time they are used: a chart that keeps its
+ * `theme()` around still draws in the right colours after the reader
+ * switches between light and dark (responsive() redraws on `themechange`).
+ */
 export const theme = (): Theme => ({
-  fg: token("--foreground", "#f5f5f5"),
-  muted: token("--muted-foreground", "#a3a3a3"),
-  border: token("--border", "#262626"),
+  get fg() {
+    return token("--foreground", "#f5f5f5");
+  },
+  get muted() {
+    return token("--muted-foreground", "#a3a3a3");
+  },
+  get border() {
+    return token("--border", "#262626");
+  },
   accent: SERIES[0],
-  surface: token("--background", "#0a0a0a"),
+  get surface() {
+    return token("--background", "#0a0a0a");
+  },
+  get low() {
+    return token("--fig-low", "#161b21");
+  },
+  get dim() {
+    return token("--fig-dim", "#33404d");
+  },
 });
 
 /**
@@ -406,6 +429,9 @@ export function responsive(node: Element, draw: (svg: SVGSVGElement, L: Layout) 
       measureFamily = "";
       render(true);
     });
+  // Light to dark or back (www.farhansadeek.com/theme.js): the same chart in
+  // the other theme's colours
+  window.addEventListener("themechange", () => render(true));
   if (typeof ResizeObserver !== "undefined") {
     let timer = 0;
     new ResizeObserver(() => {
