@@ -2,7 +2,7 @@
 layout: post
 title: "An ASL and Emotion Overlay for Any Video Call"
 tab_title: SignifyAI
-code: https://github.com/SadeekFarhan21/projects.farhansadeek.com/tree/main/signifyai
+code: https://github.com/SadeekFarhan21/SignifyAI
 date: 2025-02-22 10:35:49
 tags:
   - computer-vision
